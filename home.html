@@ -1,180 +1,88 @@
+```html
 <!DOCTYPE html>
 <html>
 <head>
-	<title>Rent a car</title>
-	<link rel="stylesheet" type="text/css" href="style.css">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<script src="https://cdn.jsdelivr.net/gh/cferdinandi/smooth-scroll/dist/smooth-scroll.polyfills.min.js"></script>
+    <title>Rent a Car</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
+
 <body>
 <section id="banner">
-	<img src="image/logo.png" class="logo">
-	<div class="banner-text">
-		<h1>Rent a Car</h1>
-		<p>Explore our Top Deals <br>Limited time only</p>
-		<div class="banner-btn">
-			<a href="#"><span></span>Find Out</a>
-			<a href="#"><span></span>Read More</a>
-		</div>
-	</div>	
+
+    <img src="image/logo.png" class="logo">
+
+    <div class="banner-text">
+
+        <h1>Rent a Car</h1>
+
+        <p>Easy and Affordable Car Rental</p>
+
+        <div class="banner-btn">
+            <a href="#category">View Cars</a>
+        </div>
+
+    </div>
+
 </section>
 
-<div id="sideNav">
-	<nav>
-		<ul>
-			<li><a href="#banner">Home</a></li>
-			<li><a href="login.php">Login</a></li>
-			<li><a href="#category">All Categories</a></li>
-			<li><a href="#service">Gift Voucher</a></li>
-			<li><a href="#deals">Promo Deals</a></li>
-			<li><a href="#footer">Contact</a></li>
-			<li><a href="#query">Query</a></li>
-			
-			
-		</ul>
-		
-	</nav>
-</div>
-
-<div id="menuBtn">
-	<img src="image/menu.png" id="menu">
-</div>
-
-
-<!--All categories-->
 <section id="category">
-	<div class="title-text">
-		<p>All Categories</p>
-		<h1>We Provice Better</h1>
-	</div>
-	<div class="category-box">
-		<div class="single-category">
-			<img src="image/car1.jpg" alt="">
-			<div class="overlay"></div>
-			<div class="category-desc">
-			  <h3> RAV4</h3>
-			  <h4>This car is currently Available</h4>
-				<hr>
-				<button onclick="redirectToPage('submit.php')">Rent Now</button>
-			</div>
-		</div>
-		<div class="single-category">
-			<img src="image/car2.jpg" alt="">
-			<div class="overlay"></div>
-			<div class="category-desc">
-				<h3> Honda Brio </h3>
-				<h4>This car is currently Available</h4>
-				<hr>
-				<button onclick="redirectToPage('submit.php')">Rent Now</button>
-			</div>
-		</div>
-		<div class="single-category">
-			<img src="image/car3.jpg" alt="">
-			<div class="overlay"></div>
-			<div class="category-desc">
-				<h3> Toyota Wigo  </h3>
-				<h4>This car is currently Available</h4> 
-				<hr>
-				<button onclick="redirectToPage('submit.php')">Rent Now</button>
-			</div>
-		</div>
-		<div class="single-category">
-			<img src="image/car4.jpg" alt="">
-			<div class="overlay"></div>
-			<div class="category-desc">
-				<h3> Toyota Vios </h3>
-				<h4>This car is currently Available</h4>
-				<hr>
-				<button onclick="redirectToPage('submit.php')">Rent Now</button>
-			</div>
-		</div>
-		<div class="single-category">
-			<img src="image/car5.jpg" alt="">
-			<div class="overlay"></div>
-			<div class="category-desc">
-				<h3> Toyota Wigo </h3>
-				<h4>This car is currently Not Available</h4>
-				<hr>
-				<button onclick="showMessage1()">Rent Now</button>
-			</div>
-			<script>
-			function showMessage1() {
-				alert("Sorry, Toyota Wigo is not available right now.");
-			}
-			</script>
-		</div>
-		<div class="single-category">
-			<img src="image/car6.jpg" alt="">
-			<div class="overlay"></div>
-			<div class="category-desc">
-				<h3> Honda City </h3>
-				<h4>This car is currently Not Available</h4>
-				<hr>
-				<button onclick="showMessage2()">Rent Now</button>
-			</div>
-			<script>
-			function showMessage2() {
-				alert("Sorry, Honda City is not available right now.");
-			}
-			</script>
-		</div>
-		<div class="single-category">
-			<img src="image/car7.jpg" alt="">
-			<div class="overlay"></div>
-			<div class="category-desc">
-				<h3> Toyota HiAce </h3>
-				<h4>This car is currently Available</h4>
-				<hr>
-				<button onclick="redirectToPage('submit.php')" >Rent Now</button>
-			</div>
-		</div>
-		<div class="single-category">
-			<img src="image/car8.jpg" alt="">
-			<div class="overlay"></div>
-			<div class="category-desc">
-				<h3> Mercedes-Benz A-Class </h3>
-				<h4>This car is currently Not Available </h4>
-				<hr>
-				<button onclick="showMessage3()">Rent Now</button>
-			</div>
-			<script>
-			function showMessage3() {
-				alert("Sorry, Mercedes-Benz A-Class is not available right now.");
-			}
-			</script>
-		</div>
-		<div class="single-category">
-			<img src="image/car9.jpg" alt="">
-			<div class="overlay"></div>
-			<div class="category-desc">
-				<h3> Toyota Yaris </h3>
-				<h4>This car is currently Available</h4>
-				<hr>
-				<button onclick="redirectToPage('submit.php')">Rent Now</button>
-			</div>
-		</div>
-		<div class="single-category">
-			<img src="image/car10.jpg" alt="">
-			<div class="overlay"></div>
-			<div class="category-desc">
-				<h3> Toyota Corolla Altis </h3>
-				<h4>This car is currently Available</h4>
-				<hr>
-				<button onclick="redirectToPage('submit.php')" >Rent Now</button>
-			</div>
-		</div>
 
-		
-	</div>
+    <div class="title-text">
+
+        <p>CAR CATEGORIES</p>
+
+        <h1>Choose Your Car</h1>
+
+    </div>
+
+    <div class="category-box">
+
+        <div class="single-category">
+            <img src="image/car1.jpg" alt="RAV4">
+
+            <div class="category-desc">
+                <h3>RAV4</h3>
+                <p>Available</p>
+                <button onclick="location.href='submit.php'">Rent Now</button>
+            </div>
+        </div>
+
+        <div class="single-category">
+            <img src="image/car2.jpg" alt="Honda Brio">
+
+            <div class="category-desc">
+                <h3>Honda Brio</h3>
+                <p>Available</p>
+                <button onclick="location.href='submit.php'">Rent Now</button>
+            </div>
+        </div>
+
+        <div class="single-category">
+            <img src="image/car3.jpg" alt="Toyota Wigo">
+
+            <div class="category-desc">
+                <h3>Toyota Wigo</h3>
+                <p>Available</p>
+                <button onclick="location.href='submit.php'">Rent Now</button>
+            </div>
+        </div>
+
+        <div class="single-category">
+            <img src="image/car4.jpg" alt="Toyota Vios">
+
+            <div class="category-desc">
+                <h3>Toyota Vios</h3>
+                <p>Available</p>
+                <button onclick="location.href='submit.php'">Rent Now</button>
+            </div>
+        </div>
+
+    </div>
 
 </section>
 
-<script>
-	function redirectToPage(pageUrl) {
-		window.location.href = pageUrl;
-	}
-	</script>
+
 </body>
 </html>
 ```
