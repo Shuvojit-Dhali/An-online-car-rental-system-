@@ -50,3 +50,110 @@
     background: #fff;
     color: #000;
 }
+#category {
+    width: 100%;
+    padding: 70px 0;
+    background: #efefef;
+}
+
+.title-text {
+    text-align: center;
+    padding-bottom: 50px;
+}
+
+.title-text p {
+    margin: auto;
+    font-size: 20px;
+    color: #a7333f;
+    font-weight: bold;
+}
+
+.title-text h1 {
+    font-size: 50px;
+}
+
+.category-box {
+    width: 80%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    margin: auto;
+}
+
+.single-category {
+    flex-basis: 48%;
+    text-align: center;
+    border-radius: 7px;
+    margin-bottom: 30px;
+    color: #fff;
+    background: #fff;
+    overflow: hidden;
+}
+
+.single-category img {
+    width: 100%;
+    display: block;
+}
+
+.category-desc {
+    padding: 15px;
+    background: #009688;
+}
+
+.category-desc h3 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.category-desc p {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.category-desc button {
+    background-color: #5ccec1;
+    border: none;
+    color: white;
+    padding: 12px 25px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.category-desc button:hover {
+    background-color: #477f79;
+}
+
+@media screen and (max-width: 770px) {
+
+    .banner-text {
+        padding-top: 200px;
+    }
+
+    .banner-text h1 {
+        font-size: 44px;
+    }
+
+    .banner-text p {
+        font-size: 16px;
+    }
+
+    .banner-btn {
+        margin-top: 50px;
+    }
+
+    .banner-btn a {
+        display: block;
+        margin: 20px auto;
+    }
+
+    .title-text h1 {
+        font-size: 35px;
+    }
+
+    .single-category {
+        flex-basis: 100%;
+        margin-bottom: 30px;
+    }
+
+}
