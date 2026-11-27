@@ -22,6 +22,5 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-# Teammate's files (Don't upload yet)
 src/Login.jsx
 src/Signup.jsx
