@@ -1,0 +1,412 @@
+/* Basic Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #e5e7eb; /* Light grey background */
+  color: #333;
+  overflow-x: hidden; /* Prevents horizontal scrolling on mobile */
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  background: transparent;
+  position: relative;
+  z-index: 10;
+}
+
+.navbar h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.nav-center {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-center a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.btn-text {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: #3b49df;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: #333;
+  padding: 10px 20px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* Welcome Page Hero */
+.welcome-page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-container {
+  display: flex;
+  justify-content: space-between;
+  padding: 40px 50px;
+  position: relative;
+  z-index: 5;
+}
+
+.hero-left {
+  flex: 1;
+  max-width: 500px;
+  padding-top: 50px;
+}
+
+.hero-left h1 {
+  font-size: 3rem;
+  color: #1a1a1a;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.hero-left p {
+  color: #555;
+  margin-bottom: 30px;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.hero-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+}
+
+/* The angled grey background behind the car */
+.hero-right::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  right: -10%;
+  width: 120%;
+  height: 120%;
+  background-color: #b0b4b9;
+  transform: skewX(-15deg);
+  z-index: -1;
+}
+
+.hero-right img {
+  width: 100%;
+  max-width: 600px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Floating Search Bar */
+.search-bar {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  padding: 15px 25px;
+  border-radius: 12px;
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  z-index: 20;
+  width: max-content;
+}
+
+.search-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #333;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-right: 1px solid #ddd;
+  padding-right: 40px;
+}
+
+.search-item:last-of-type {
+  border-right: none;
+  padding-right: 0;
+}
+
+/* --- CAR GRID SECTION --- */
+.car-section {
+  padding: 100px 50px;
+  background-color: #e5e7eb;
+  margin-top: 100px; /* Pushes the cars down below the floating search bar */
+}
+
+.car-section h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #1a1a1a;
+}
+
+.car-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.car-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease;
+}
+
+.car-card:hover {
+  transform: translateY(-5px);
+}
+
+.car-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.car-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+}
+
+.car-card p {
+  color: #3b49df;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+/* Auth Pages (Login/Signup) */
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #b0b4b9;
+  padding: 20px; /* Adds padding for mobile screens */
+}
+
+.auth-card {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.auth-card h2 {
+  margin-bottom: 5px;
+}
+
+.auth-card p {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.auth-form .input-group {
+  margin-bottom: 15px;
+}
+
+.auth-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: left;
+}
+
+.auth-form input[type="text"],
+.auth-form input[type="email"],
+.auth-form input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  font-size: 0.95rem;
+}
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.form-options a {
+  color: #3b49df;
+  text-decoration: none;
+}
+
+.w-100 {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  margin-bottom: 15px;
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.9rem;
+}
+
+.auth-footer a {
+  color: #3b49df;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+
+/* =========================================
+   RESPONSIVE MEDIA QUERIES (Mobile & Tablets)
+   ========================================= */
+
+/* For Tablets and smaller laptops (under 1024px) */
+@media (max-width: 1024px) {
+  .hero-left h1 {
+    font-size: 2.5rem;
+  }
+  .search-bar {
+    gap: 20px;
+    padding: 15px;
+    width: 90%; /* Make search bar wider on smaller screens */
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .search-item {
+    border-right: none;
+    padding-right: 0;
+  }
+}
+
+/* For Mobile Phones (under 768px) */
+@media (max-width: 768px) {
+  /* Navbar */
+  .navbar {
+    padding: 15px 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+  }
+  .nav-center {
+    display: none; /* Hide center links on mobile to save space */
+  }
+
+  /* Hero Section */
+  .hero-container {
+    flex-direction: column; /* Stack text and image vertically */
+    padding: 20px;
+    text-align: center;
+  }
+  .hero-left {
+    padding-top: 20px;
+    margin: 0 auto;
+  }
+  .hero-left h1 {
+    font-size: 2rem;
+  }
+  
+  /* Hide the angled background on mobile so it doesn't look broken */
+  .hero-right::before {
+    display: none;
+  }
+  .hero-right {
+    margin-top: 30px;
+    justify-content: center;
+  }
+  .hero-right img {
+    max-width: 100%;
+  }
+
+  /* Floating Search Bar - Make it sit normally on mobile */
+  .search-bar {
+    position: relative; /* Stop floating on mobile */
+    bottom: 0;
+    left: 0;
+    transform: none;
+    width: 100%;
+    margin: 20px auto;
+    flex-direction: column; /* Stack items vertically */
+    align-items: stretch;
+    box-shadow: none; /* Remove heavy shadow on mobile */
+    background: transparent;
+  }
+  .search-item {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  }
+  .search-bar .btn-primary {
+    width: 100%;
+    padding: 15px;
+  }
+
+  /* Car Section */
+  .car-section {
+    padding: 40px 20px;
+    margin-top: 20px; /* Remove huge margin since search bar isn't floating anymore */
+  }
+  .car-grid {
+    grid-template-columns: 1fr; /* 1 column for phones */
+  }
+
+  /* Auth Cards */
+  .auth-card {
+    padding: 25px;
+  }
+  .form-options {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
