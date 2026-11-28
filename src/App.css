@@ -4,12 +4,13 @@
   padding: 0;
   box-sizing: border-box;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  -webkit-tap-highlight-color: transparent; /* Removes blue highlight on mobile tap */
 }
 
 body {
-  background-color: #e5e7eb; /* Light grey background */
+  background-color: #e5e7eb;
   color: #333;
-  overflow-x: hidden; /* Prevents horizontal scrolling on mobile */
+  overflow-x: hidden;
 }
 
 /* Navbar */
@@ -42,37 +43,59 @@ body {
 
 .nav-links {
   display: flex;
-  gap: 20px;
+  gap: 15px;
   align-items: center;
 }
 
 .btn-text {
+  background: none;
+  border: none;
   text-decoration: none;
   color: #333;
   font-weight: 500;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 10px; /* Better touch target */
 }
 
 /* Buttons */
 .btn-primary {
   background-color: #3b49df;
   color: white;
-  padding: 10px 20px;
+  padding: 12px 24px;
   border: none;
   border-radius: 8px;
   cursor: pointer;
   text-decoration: none;
-  font-weight: 500;
-  font-size: 0.9rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 0.2s;
+  display: inline-block;
+  text-align: center;
+}
+
+.btn-primary:hover {
+  background-color: #2d38b3;
 }
 
 .btn-outline {
-  background-color: transparent;
-  color: #333;
-  padding: 10px 20px;
-  border: 1px solid #333;
+  background: transparent;
+  color: #3b49df;
+  padding: 12px 24px;
+  border: 1px solid #3b49df;
   border-radius: 8px;
   cursor: pointer;
   text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+  display: inline-block;
+  text-align: center;
+}
+
+.btn-outline:hover {
+  background: #3b49df;
+  color: white;
 }
 
 /* Welcome Page Hero */
@@ -107,7 +130,7 @@ body {
   color: #555;
   margin-bottom: 30px;
   line-height: 1.6;
-  font-size: 1rem;
+  font-size: 1.05rem;
 }
 
 .hero-right {
@@ -117,7 +140,6 @@ body {
   position: relative;
 }
 
-/* The angled grey background behind the car */
 .hero-right::before {
   content: '';
   position: absolute;
@@ -144,10 +166,10 @@ body {
   left: 50%;
   transform: translateX(-50%);
   background: white;
-  padding: 15px 25px;
+  padding: 20px 30px;
   border-radius: 12px;
   display: flex;
-  gap: 40px;
+  gap: 30px;
   align-items: center;
   box-shadow: 0 10px 25px rgba(0,0,0,0.1);
   z-index: 20;
@@ -159,10 +181,10 @@ body {
   align-items: center;
   gap: 8px;
   color: #333;
-  font-size: 0.9rem;
-  font-weight: 500;
+  font-size: 0.95rem;
+  font-weight: 600;
   border-right: 1px solid #ddd;
-  padding-right: 40px;
+  padding-right: 30px;
 }
 
 .search-item:last-of-type {
@@ -174,7 +196,8 @@ body {
 .car-section {
   padding: 100px 50px;
   background-color: #e5e7eb;
-  margin-top: 100px; /* Pushes the cars down below the floating search bar */
+  margin-top: 100px;
+  min-height: 300px;
 }
 
 .car-section h2 {
@@ -183,230 +206,356 @@ body {
   color: #1a1a1a;
 }
 
-.car-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 30px;
-  margin-top: 20px;
-}
-
-.car-card {
+.empty-state {
   background: white;
-  padding: 20px;
+  padding: 40px;
   border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-  transition: transform 0.2s ease;
-}
-
-.car-card:hover {
-  transform: translateY(-5px);
-}
-
-.car-card img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  border-radius: 8px;
-  margin-bottom: 15px;
-}
-
-.car-card h3 {
-  font-size: 1.2rem;
-  margin-bottom: 5px;
-}
-
-.car-card p {
-  color: #3b49df;
-  font-weight: 600;
+  text-align: center;
+  color: #666;
   font-size: 1.1rem;
+  border: 2px dashed #ccc;
 }
 
-/* Auth Pages (Login/Signup) */
+/* =========================================
+   FIGMA AUTH STYLES (Split Screen)
+   ========================================= */
+
 .auth-page {
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
   background-color: #b0b4b9;
-  padding: 20px; /* Adds padding for mobile screens */
+  padding: 20px;
+}
+
+.auth-container {
+  display: flex;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 1000px;
+  min-height: 600px;
 }
 
 .auth-card {
-  background: white;
+  flex: 1;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.auth-image {
+  flex: 1;
+  background-color: #f3f4f6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   padding: 40px;
-  border-radius: 12px;
+  position: relative;
+}
+
+.auth-image img {
   width: 100%;
-  max-width: 450px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  max-width: 400px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+}
+
+.back-link {
+  position: absolute;
+  top: 30px;
+  left: 50px;
+  text-decoration: none;
+  color: #666;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: color 0.2s;
+  padding: 5px;
+}
+
+.back-link:hover {
+  color: #3b49df;
 }
 
 .auth-card h2 {
   margin-bottom: 5px;
+  font-size: 2.2rem;
+  color: #1a1a1a;
 }
 
 .auth-card p {
   color: #666;
   margin-bottom: 25px;
+  font-size: 1rem;
+}
+
+/* Role Toggle Buttons */
+.role-toggle {
+  display: flex;
+  background: #f0f0f0;
+  border-radius: 10px;
+  padding: 6px;
+  margin-bottom: 25px;
+}
+
+.role-toggle button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #666;
+  transition: all 0.3s ease;
+}
+
+.role-toggle button.active {
+  background: white;
+  color: #3b49df;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
 }
 
 .auth-form .input-group {
-  margin-bottom: 15px;
+  margin-bottom: 20px;
 }
 
 .auth-form label {
   display: block;
-  margin-bottom: 5px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  text-align: left;
-}
-
-.auth-form input[type="text"],
-.auth-form input[type="email"],
-.auth-form input[type="password"] {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  background-color: #f9f9f9;
+  margin-bottom: 8px;
   font-size: 0.95rem;
+  font-weight: 600;
+  color: #333;
 }
 
+/* Input fields with icons */
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-with-icon .icon {
+  position: absolute;
+  left: 15px;
+  color: #a0a0a0;
+  font-size: 1.1rem;
+}
+
+.input-with-icon .icon-eye {
+  position: absolute;
+  right: 15px;
+  color: #a0a0a0;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+.input-with-icon input {
+  width: 100%;
+  padding: 15px 15px 15px 45px;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  background-color: #f9f9f9;
+  font-size: 1rem; /* 16px to prevent auto-zoom on iOS */
+  transition: border-color 0.2s;
+}
+
+.input-with-icon input:focus {
+  outline: none;
+  border-color: #3b49df;
+  background-color: white;
+}
+
+/* Options row */
 .form-options {
   display: flex;
   justify-content: space-between;
   font-size: 0.9rem;
-  margin-bottom: 20px;
+  margin-bottom: 25px;
   align-items: center;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #555;
 }
 
 .form-options a {
   color: #3b49df;
   text-decoration: none;
+  font-weight: 600;
+  padding: 5px;
 }
 
 .w-100 {
   width: 100%;
-  padding: 12px;
-  font-size: 1rem;
+  padding: 16px;
+  font-size: 1.05rem;
   margin-bottom: 15px;
+  border-radius: 10px;
 }
 
 .auth-footer {
   text-align: center;
   margin-top: 20px;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
+  color: #666;
 }
 
-.auth-footer a {
+.link-text {
   color: #3b49df;
-  text-decoration: none;
   font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  padding: 5px;
 }
 
+.link-text:hover {
+  text-decoration: underline;
+}
 
 /* =========================================
-   RESPONSIVE MEDIA QUERIES (Mobile & Tablets)
+   OWNER DASHBOARD STYLES
    ========================================= */
 
-/* For Tablets and smaller laptops (under 1024px) */
-@media (max-width: 1024px) {
-  .hero-left h1 {
-    font-size: 2.5rem;
-  }
-  .search-bar {
-    gap: 20px;
-    padding: 15px;
-    width: 90%; /* Make search bar wider on smaller screens */
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .search-item {
-    border-right: none;
-    padding-right: 0;
-  }
+.dashboard-page {
+  min-height: 100vh;
+  background-color: #f3f4f6;
 }
 
-/* For Mobile Phones (under 768px) */
+.dashboard-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.dashboard-header {
+  margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+  font-size: 2rem;
+  color: #1a1a1a;
+  margin-bottom: 10px;
+}
+
+.dashboard-header p {
+  color: #666;
+}
+
+.dashboard-card {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* =========================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================= */
+
+/* Tablets (iPad, etc.) */
+@media (max-width: 1024px) {
+  .hero-left h1 { font-size: 2.5rem; }
+  .search-bar { 
+    gap: 20px; 
+    padding: 15px; 
+    width: 90%; 
+    flex-wrap: wrap; 
+    justify-content: center; 
+  }
+  .search-item { border-right: none; padding-right: 0; }
+  
+  .auth-container { 
+    flex-direction: column; 
+    max-width: 500px; 
+    min-height: auto;
+  }
+  .auth-image { 
+    display: none; /* Hide illustration on tablets/mobile to save vertical space */
+  }
+  .back-link { left: 30px; }
+}
+
+/* Mobile Phones (iPhone, Android) */
 @media (max-width: 768px) {
   /* Navbar */
-  .navbar {
-    padding: 15px 20px;
-    flex-wrap: wrap;
-    gap: 15px;
-    justify-content: center;
+  .navbar { 
+    padding: 15px 20px; 
+    flex-wrap: wrap; 
+    gap: 15px; 
+    justify-content: center; 
+    background: white; /* Add background so it stands out on mobile */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
   }
-  .nav-center {
-    display: none; /* Hide center links on mobile to save space */
-  }
+  .nav-center { display: none; }
+  .nav-links { width: 100%; justify-content: center; flex-wrap: wrap; }
 
   /* Hero Section */
-  .hero-container {
-    flex-direction: column; /* Stack text and image vertically */
-    padding: 20px;
-    text-align: center;
+  .hero-container { 
+    flex-direction: column; 
+    padding: 20px; 
+    text-align: center; 
+    margin-top: 20px;
   }
-  .hero-left {
-    padding-top: 20px;
-    margin: 0 auto;
-  }
-  .hero-left h1 {
-    font-size: 2rem;
-  }
-  
-  /* Hide the angled background on mobile so it doesn't look broken */
-  .hero-right::before {
-    display: none;
-  }
-  .hero-right {
-    margin-top: 30px;
-    justify-content: center;
-  }
-  .hero-right img {
-    max-width: 100%;
-  }
+  .hero-left { padding-top: 20px; margin: 0 auto; }
+  .hero-left h1 { font-size: 2.2rem; }
+  .hero-left p { font-size: 1rem; }
+  .hero-right::before { display: none; }
+  .hero-right { margin-top: 30px; justify-content: center; }
+  .hero-right img { max-width: 100%; border-radius: 15px; }
 
-  /* Floating Search Bar - Make it sit normally on mobile */
-  .search-bar {
-    position: relative; /* Stop floating on mobile */
-    bottom: 0;
-    left: 0;
-    transform: none;
-    width: 100%;
-    margin: 20px auto;
-    flex-direction: column; /* Stack items vertically */
-    align-items: stretch;
-    box-shadow: none; /* Remove heavy shadow on mobile */
-    background: transparent;
+  /* Search Bar - Now acts like normal blocks on mobile */
+  .search-bar { 
+    position: relative; 
+    bottom: 0; 
+    left: 0; 
+    transform: none; 
+    width: 100%; 
+    margin: 20px auto; 
+    flex-direction: column; 
+    align-items: stretch; 
+    box-shadow: none; 
+    background: transparent; 
+    padding: 0 20px;
   }
-  .search-item {
-    background: white;
-    padding: 15px;
-    border-radius: 8px;
-    justify-content: center;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  .search-item { 
+    background: white; 
+    padding: 18px; 
+    border-radius: 10px; 
+    justify-content: flex-start; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
+    margin-bottom: 10px;
   }
-  .search-bar .btn-primary {
-    width: 100%;
-    padding: 15px;
-  }
+  .search-bar .btn-primary { width: 100%; padding: 18px; font-size: 1.1rem; }
 
   /* Car Section */
-  .car-section {
-    padding: 40px 20px;
-    margin-top: 20px; /* Remove huge margin since search bar isn't floating anymore */
-  }
-  .car-grid {
-    grid-template-columns: 1fr; /* 1 column for phones */
-  }
+  .car-section { padding: 40px 20px; margin-top: 0; }
+  .empty-state { padding: 30px 20px; font-size: 1rem; }
+  
+  /* Auth Pages */
+  .auth-page { padding: 10px; }
+  .auth-card { padding: 30px 20px; }
+  .back-link { position: relative; top: 0; left: 0; display: block; margin-bottom: 20px; }
+  .auth-card h2 { font-size: 1.8rem; }
+  .form-options { flex-direction: column; align-items: flex-start; gap: 15px; }
 
-  /* Auth Cards */
-  .auth-card {
-    padding: 25px;
-  }
-  .form-options {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
+  /* Owner Dashboard */
+  .form-row { grid-template-columns: 1fr; }
+  .dashboard-card { padding: 20px; }
+  .dashboard-content { padding: 20px 15px; }
 }
