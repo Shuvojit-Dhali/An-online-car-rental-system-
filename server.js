@@ -70,18 +70,35 @@ app.post('/api/signup', async (req, res) => {
   }
 });
 
+
 app.post('/api/login', async (req, res) => {
   try {
-    const { email, password, role } = req.body;
-    const user = await User.findOne({ email, role });
+    const { email, password } = req.body;
+
+    const user = await User.findOne({ email });
+
     if (!user || user.password !== password) {
-      return res.status(400).json({ message: "Invalid credentials or wrong role!" });
+      return res.status(400).json({
+        message: "Invalid email or password!"
+      });
     }
-    res.status(200).json({ message: "Login successful!", user: { name: user.name, email: user.email, role: user.role } });
+
+    res.status(200).json({
+      message: "Login successful!",
+      user: {
+        name: user.name,
+        email: user.email,
+        role: user.role
+      }
+    });
+
   } catch (error) {
-    res.status(500).json({ message: "Server error", error });
+    res.status(500).json({
+      message: "Server error"
+    });
   }
 });
+
 
 // --- Car Routes ---
 // Add a new car (requires image upload)
@@ -101,7 +118,14 @@ app.post('/api/cars', upload.single('image'), async (req, res) => {
     res.status(500).json({ message: "Server error", error });
   }
 });
-
+app.get('/api/cars', async (req, res) => {
+  try {
+    const cars = await Car.find();
+    res.status(200).json(cars);
+  } catch (error) {
+    res.status(500).json({ message: "Server error" });
+  }
+});
 // Get all cars listed by a specific owner
 app.get('/api/cars/:ownerEmail', async (req, res) => {
   try {
