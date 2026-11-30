@@ -1,477 +1,497 @@
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
-
-:root {
-  --do-primary: #5149c9;
-  --do-primary-hover: #4038ad;
-  --do-accent: #f28a4b;
-  --do-bg: #f3f2f5;
-  --do-card: #ffffff;
-  --do-text: #292833;
-  --do-muted: #858391;
-  --do-border: #eae9ef;
+/* Basic Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.figma-home {
-  min-height: 100vh;
-  background: var(--do-bg);
-  color: var(--do-text);
-  font-family: 'DM Sans', sans-serif;
+body {
+  background-color: #f9fafb;
+  color: #333;
+  overflow-x: hidden;
 }
 
-/* NAVIGATION */
-
-.figma-header {
-  height: 76px;
-  padding: 0 7%;
+/* Navbar */
+.navbar {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 24px;
-  background: #fff;
-  border-bottom: 1px solid var(--do-border);
+  padding: 20px 50px;
+  background: transparent;
   position: relative;
   z-index: 10;
 }
 
-.figma-menu-btn {
-  width: 38px;
-  height: 38px;
-  border: 1px solid var(--do-border);
-  border-radius: 9px;
-  background: #fff;
-  color: var(--do-text);
-  font-size: 21px;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.figma-menu-btn:hover {
-  color: var(--do-primary);
-  border-color: var(--do-primary);
-}
-
-.figma-logo {
-  flex: 1;
-  color: var(--do-primary);
-  font-size: 27px;
+.navbar h2 {
+  font-size: 1.6rem;
   font-weight: 800;
-  font-style: italic;
-  letter-spacing: -1px;
+  letter-spacing: -0.5px;
+  color: #1a1a1a;
 }
 
-.figma-header-right {
+.nav-center {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-center a {
+  text-decoration: none;
+  color: #555;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.nav-center a:hover {
+  color: #3b49df;
+}
+
+.nav-links {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.btn-text {
+  background: none;
+  border: none;
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.95rem;
+  padding: 10px;
+  transition: color 0.2s;
+}
+
+.btn-text:hover {
+  color: #3b49df;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: #3b49df;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(59, 73, 223, 0.2);
+}
+
+.btn-primary:hover {
+  background-color: #2d38b3;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(59, 73, 223, 0.3);
+}
+
+.btn-outline {
+  background: transparent;
+  color: #3b49df;
+  padding: 12px 24px;
+  border: 1px solid #3b49df;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+  background: #3b49df;
+  color: white;
+}
+
+/* Welcome Page Hero */
+.welcome-page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-container {
+  display: flex;
+  justify-content: space-between;
+  padding: 60px 50px;
+  position: relative;
+  z-index: 5;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.hero-left {
+  flex: 1;
+  max-width: 550px;
+  padding-top: 40px;
+}
+
+.hero-left h1 {
+  font-size: 3.5rem;
+  color: #1a1a1a;
+  margin-bottom: 24px;
+  line-height: 1.15;
+  font-weight: 800;
+}
+
+.hero-left p {
+  color: #666;
+  margin-bottom: 40px;
+  line-height: 1.6;
+  font-size: 1.1rem;
+}
+
+.hero-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+}
+
+.hero-right::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  right: -10%;
+  width: 120%;
+  height: 120%;
+  background-color: #b0b4b9;
+  transform: skewX(-12deg);
+  z-index: -1;
+  border-radius: 20px;
+}
+
+.hero-right img {
+  width: 100%;
+  max-width: 650px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* Floating Search Bar */
+.search-bar {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  padding: 20px 30px;
+  border-radius: 16px;
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+  z-index: 20;
+  width: max-content;
+  border: 1px solid #f0f0f0;
+}
+
+.search-item {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 8px;
+  color: #333;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-right: 1px solid #eee;
+  padding-right: 30px;
+  cursor: pointer;
 }
 
-.figma-user-avatar {
-  width: 37px;
-  height: 37px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  background: var(--do-primary);
+.search-item:last-of-type {
+  border-right: none;
+  padding-right: 0;
+}
+
+/* Empty State */
+.car-section {
+  padding: 100px 50px;
+  background-color: #f9fafb;
+  margin-top: 100px;
+  min-height: 400px;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.car-section h2 {
+  font-size: 2.2rem;
+  margin-bottom: 30px;
+  color: #1a1a1a;
   font-weight: 700;
 }
 
-.figma-user-name {
-  font-size: 13px;
+.empty-state {
+  background: white;
+  padding: 60px;
+  border-radius: 16px;
+  text-align: center;
+  color: #666;
+  font-size: 1.1rem;
+  border: 2px dashed #e0e0e0;
+}
+
+/* Auth Pages */
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #b0b4b9;
+  padding: 20px;
+}
+
+.auth-container {
+  display: flex;
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+  width: 100%;
+  max-width: 1000px;
+  min-height: 600px;
+}
+
+.auth-card {
+  flex: 1;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.auth-image {
+  flex: 1;
+  background-color: #f3f4f6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.auth-image img {
+  width: 100%;
+  max-width: 400px;
+  object-fit: contain;
+}
+
+.back-link {
+  position: absolute;
+  top: 30px;
+  left: 50px;
+  text-decoration: none;
+  color: #666;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.back-link:hover {
+  color: #3b49df;
+}
+
+.auth-card h2 {
+  margin-bottom: 5px;
+  font-size: 2.2rem;
+  color: #1a1a1a;
+  font-weight: 700;
+}
+
+.auth-card p {
+  color: #666;
+  margin-bottom: 30px;
+  font-size: 1rem;
+}
+
+.role-toggle {
+  display: flex;
+  background: #f0f0f0;
+  border-radius: 12px;
+  padding: 6px;
+  margin-bottom: 25px;
+}
+
+.role-toggle button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #666;
+  transition: all 0.3s ease;
+}
+
+.role-toggle button.active {
+  background: white;
+  color: #3b49df;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.auth-form .input-group {
+  margin-bottom: 20px;
+}
+
+.auth-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-with-icon .icon {
+  position: absolute;
+  left: 16px;
+  color: #aaa;
+  font-size: 1.1rem;
+}
+
+.input-with-icon .icon-eye {
+  position: absolute;
+  right: 16px;
+  color: #aaa;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+.input-with-icon input {
+  width: 100%;
+  padding: 16px 16px 16px 48px;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  background-color: #f9f9f9;
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+
+.input-with-icon input:focus {
+  outline: none;
+  border-color: #3b49df;
+  background-color: white;
+  box-shadow: 0 0 0 4px rgba(59, 73, 223, 0.1);
+}
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 25px;
+  align-items: center;
+}
+
+/* FIX: Spacing for Remember Me Checkbox */
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  color: #555;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  margin-right: 8px; /* This adds the space between box and text */
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #3b49df;
+}
+
+.form-options a {
+  color: #3b49df;
+  text-decoration: none;
   font-weight: 600;
 }
 
-.figma-profile-arrow {
-  background: #f4f2ff;
-  color: var(--do-primary);
-  border: 1px solid #e6e2ff;
-  padding: 9px 17px;
-  border-radius: 7px;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.figma-profile-arrow:hover {
-  background: var(--do-primary);
-  color: white;
-}
-
-/* MENU */
-
-.figma-menu-panel {
-  position: absolute;
-  z-index: 20;
-  top: 68px;
-  left: 5%;
-  width: 220px;
-  background: white;
-  border: 1px solid var(--do-border);
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 12px 35px rgba(35,32,65,.12);
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.figma-menu-panel a,
-.figma-menu-panel button {
-  text-decoration: none;
-  color: var(--do-text);
-  background: none;
-  border: none;
-  font-family: inherit;
-  font-size: 13px;
-  text-align: left;
-  cursor: pointer;
-}
-
-.figma-menu-panel a:hover,
-.figma-menu-panel button:hover {
-  color: var(--do-primary);
-}
-
-/* PAGE */
-
-.figma-main {
-  width: 88%;
-  max-width: 1180px;
-  margin: auto;
-}
-
-/* SEARCH */
-
-.figma-search-area {
-  display: flex;
-  justify-content: center;
-  padding: 42px 0 55px;
-}
-
-.figma-search-box {
-  width: 68%;
-  height: 56px;
-  padding: 0 20px;
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  background: white;
-  border: 1px solid var(--do-border);
-  border-radius: 9px;
-  box-shadow: 0 3px 12px rgba(40,35,70,.035);
-  transition: .2s;
-}
-
-.figma-search-box:focus-within {
-  border-color: var(--do-primary);
-  box-shadow: 0 0 0 3px rgba(81,73,201,.08);
-}
-
-.figma-search-icon {
-  color: var(--do-primary);
-  font-size: 25px;
-}
-
-.figma-search-box input {
-  flex: 1;
-  min-width: 0;
-  border: none;
-  outline: none;
-  font-family: inherit;
-  font-size: 13px;
-  color: var(--do-text);
-}
-
-.figma-search-box input::placeholder {
-  color: #a5a3af;
-}
-
-.figma-filter-icon {
-  color: var(--do-primary);
-  font-size: 22px;
-}
-
-/* SECTION */
-
-.figma-car-section {
-  padding: 0 3% 75px;
-}
-
-.figma-section-title {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  margin-bottom: 29px;
-}
-
-.figma-section-title p {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: var(--do-primary);
-  margin: 0 0 8px;
-}
-
-.figma-section-title h1 {
-  font-size: 29px;
-  font-weight: 800;
-  letter-spacing: -.8px;
-  margin: 0;
-  color: var(--do-text);
-}
-
-.figma-section-title > span {
-  background: white;
-  border: 1px solid var(--do-border);
-  color: var(--do-primary);
-  padding: 9px 16px;
-  border-radius: 7px;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-/* CAR GRID */
-
-.figma-car-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 26px;
-}
-
-/* CAR CARD */
-
-.figma-car-card {
-  background: var(--do-card);
-  border: 1px solid var(--do-border);
-  border-radius: 12px;
-  padding: 10px;
-  overflow: hidden;
-  box-shadow: 0 3px 12px rgba(40,35,70,.035);
-  transition: transform .25s, box-shadow .25s;
-}
-
-.figma-car-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(40,35,70,.10);
-}
-
-/* CAR IMAGE */
-
-.figma-car-image {
-  height: 230px;
-  position: relative;
-  overflow: hidden;
-  border-radius: 8px;
-  background: #efedf2;
-}
-
-.figma-car-image img {
+.w-100 {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .4s ease;
-}
-
-.figma-car-card:hover .figma-car-image img {
-  transform: scale(1.035);
-}
-
-.figma-car-badge {
-  position: absolute;
-  top: 13px;
-  left: 13px;
-  padding: 7px 11px;
-  background: var(--do-accent);
-  color: white;
-  border-radius: 4px;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: .8px;
-}
-
-.figma-favourite {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  height: 36px;
-  width: 36px;
-  background: white;
-  border: 1px solid #eee;
-  border-radius: 50%;
-  color: var(--do-accent);
-  font-size: 22px;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.figma-favourite:hover,
-.figma-favourite.active {
-  color: white;
-  background: var(--do-accent);
-  border-color: var(--do-accent);
-}
-
-.figma-location-icon {
-  position: absolute;
-  bottom: 12px;
-  left: 12px;
-  height: 32px;
-  width: 32px;
-  background: white;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 14px;
-  box-shadow: 0 2px 8px rgba(0,0,0,.1);
-}
-
-/* DETAILS */
-
-.figma-car-details {
-  padding: 14px 9px 9px;
-}
-
-.figma-car-details h3 {
-  color: var(--do-text);
-  font-size: 16px;
-  font-weight: 700;
-  margin: 0 0 9px;
-  letter-spacing: -.3px;
-}
-
-.figma-car-location {
-  font-size: 11px;
-  color: var(--do-muted);
-  margin: 0 0 17px;
-}
-
-.figma-price-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--do-border);
-  font-size: 12px;
-  color: var(--do-muted);
-}
-
-.figma-price-row strong {
-  color: var(--do-primary);
-  font-size: 16px;
-  font-weight: 800;
-}
-
-.figma-card-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 13px;
-  font-size: 10px;
-  color: var(--do-muted);
-}
-
-.figma-car-status {
-  color: #27845c;
-  background: #eaf5ef;
-  padding: 6px 11px;
-  border-radius: 5px;
-  font-size: 10px;
-  font-weight: 700;
-}
-
-/* EMPTY STATE */
-
-.figma-message {
-  background: white;
-  border: 1px solid var(--do-border);
+  padding: 16px;
+  font-size: 1.05rem;
+  margin-bottom: 15px;
   border-radius: 12px;
-  padding: 65px 20px;
+}
+
+.auth-footer {
   text-align: center;
-  color: var(--do-muted);
+  margin-top: 20px;
+  font-size: 0.95rem;
+  color: #666;
 }
 
-/* FOOTER */
-
-.figma-home-footer {
-  border-top: 1px solid #dfdde6;
-  text-align: center;
-  padding: 30px 15px;
-  color: var(--do-muted);
+.link-text {
+  color: #3b49df;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
 }
 
-.figma-home-footer span {
-  color: var(--do-primary);
-  font-size: 23px;
-  font-weight: 800;
-  font-style: italic;
+/* Dashboard Styles */
+.dashboard-page {
+  min-height: 100vh;
+  background-color: #f3f4f6;
 }
 
-.figma-home-footer p {
-  font-size: 11px;
-  margin-top: 7px;
+.dashboard-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
 }
 
-/* TABLET */
-
-@media (max-width: 800px) {
-  .figma-main {
-    width: 94%;
-  }
-
-  .figma-car-image {
-    height: 190px;
-  }
-
-  .figma-search-box {
-    width: 85%;
-  }
+.dashboard-header h1 {
+  font-size: 2.2rem;
+  color: #1a1a1a;
+  margin-bottom: 10px;
 }
 
-/* MOBILE */
+.dashboard-header p {
+  color: #666;
+  margin-bottom: 30px;
+}
 
-@media (max-width: 600px) {
-  .figma-header {
-    height: 68px;
-    padding: 0 15px;
-    gap: 12px;
-  }
+.dashboard-card {
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
 
-  .figma-logo {
-    font-size: 23px;
-  }
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
 
-  .figma-user-name {
-    display: none;
-  }
+/* Responsive */
+@media (max-width: 1024px) {
+  .hero-left h1 { font-size: 2.5rem; }
+  .hero-container { flex-direction: column; }
+  .search-bar { position: relative; bottom: 0; left: 0; transform: none; width: 100%; margin: 20px auto; flex-wrap: wrap; justify-content: center; }
+  .auth-container { flex-direction: column; max-width: 500px; min-height: auto; }
+  .auth-image { display: none; }
+}
 
-  .figma-main {
-    width: 94%;
-  }
-
-  .figma-search-area {
-    padding: 28px 0 38px;
-  }
-
-  .figma-search-box {
-    width: 100%;
-    height: 52px;
-  }
-
-  .figma-car-section {
-    padding: 0 1% 50px;
-  }
-
-  .figma-section-title h1 {
-    font-size: 22px;
-  }
-
-  .figma-car-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .figma-car-image {
-    height: 220px;
-  }
+@media (max-width: 768px) {
+  .navbar { padding: 15px 20px; flex-wrap: wrap; justify-content: center; gap: 15px; }
+  .nav-center { display: none; }
+  .hero-container { padding: 20px; }
+  .hero-left h1 { font-size: 2rem; }
+  .hero-right::before { display: none; }
+  .hero-right img { max-width: 100%; }
+  .form-row { grid-template-columns: 1fr; }
+  .auth-card { padding: 30px 20px; }
 }

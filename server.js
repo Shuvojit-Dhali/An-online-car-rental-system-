@@ -13,7 +13,6 @@ app.use(cors());
 app.use(express.json());
 
 // --- File Upload Setup (Multer) ---
-// This saves the uploaded image to the "uploads" folder
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
@@ -23,7 +22,7 @@ const storage = multer.diskStorage({
     cb(null, 'uploads/');
   },
   filename: (req, file, cb) => {
-    cb(null, Date.now() + path.extname(file.originalname)); // Rename to avoid duplicates
+    cb(null, Date.now() + path.extname(file.originalname)); 
   }
 });
 const upload = multer({ storage });
@@ -44,16 +43,34 @@ const UserSchema = new mongoose.Schema({
 });
 const User = mongoose.model('User', UserSchema);
 
-// 2. Car Schema (New)
+// 2. Car Schema
 const CarSchema = new mongoose.Schema({
-  ownerEmail: { type: String, required: true }, // Connects car to owner
+  ownerEmail: { type: String, required: true }, 
   carName: { type: String, required: true },
   price: { type: Number, required: true },
   contact: { type: String, required: true },
   location: { type: String, required: true },
-  image: { type: String, required: true } // Stores the file path
+  image: { type: String, required: true } 
 });
 const Car = mongoose.model('Car', CarSchema);
+
+// 3. Booking Schema (New)
+const BookingSchema = new mongoose.Schema({
+  carId: { type: mongoose.Schema.Types.ObjectId, ref: 'Car', required: true },
+  ownerEmail: { type: String, required: true },
+  carName: { type: String, required: true },
+  pricePerDay: { type: Number, required: true },
+  renterName: { type: String, required: true },
+  renterEmail: { type: String, required: true },
+  renterPhone: { type: String, required: true },
+  licenseNumber: { type: String, required: true },
+  pickUpDate: { type: String, required: true },
+  returnDate: { type: String, required: true },
+  totalPrice: { type: Number, required: true },
+  status: { type: String, default: 'Pending' },
+  createdAt: { type: Date, default: Date.now }
+});
+const Booking = mongoose.model('Booking', BookingSchema);
 
 // --- Auth Routes ---
 app.post('/api/signup', async (req, res) => {
@@ -70,38 +87,25 @@ app.post('/api/signup', async (req, res) => {
   }
 });
 
-
 app.post('/api/login', async (req, res) => {
   try {
     const { email, password } = req.body;
-
     const user = await User.findOne({ email });
 
     if (!user || user.password !== password) {
-      return res.status(400).json({
-        message: "Invalid email or password!"
-      });
+      return res.status(400).json({ message: "Invalid email or password!" });
     }
 
     res.status(200).json({
       message: "Login successful!",
-      user: {
-        name: user.name,
-        email: user.email,
-        role: user.role
-      }
+      user: { name: user.name, email: user.email, role: user.role }
     });
-
   } catch (error) {
-    res.status(500).json({
-      message: "Server error"
-    });
+    res.status(500).json({ message: "Server error" });
   }
 });
 
-
 // --- Car Routes ---
-// Add a new car (requires image upload)
 app.post('/api/cars', upload.single('image'), async (req, res) => {
   try {
     const { ownerEmail, carName, price, contact, location } = req.body;
@@ -118,7 +122,8 @@ app.post('/api/cars', upload.single('image'), async (req, res) => {
     res.status(500).json({ message: "Server error", error });
   }
 });
-app.get('/api/cars', async (req, res) => {
+
+app.get('/api/all-cars', async (req, res) => {
   try {
     const cars = await Car.find();
     res.status(200).json(cars);
@@ -126,11 +131,43 @@ app.get('/api/cars', async (req, res) => {
     res.status(500).json({ message: "Server error" });
   }
 });
-// Get all cars listed by a specific owner
+
 app.get('/api/cars/:ownerEmail', async (req, res) => {
   try {
     const cars = await Car.find({ ownerEmail: req.params.ownerEmail });
     res.status(200).json(cars);
+  } catch (error) {
+    res.status(500).json({ message: "Server error", error });
+  }
+});
+
+// --- Booking Routes (New) ---
+// Create a new booking
+app.post('/api/bookings', async (req, res) => {
+  try {
+    const newBooking = new Booking(req.body);
+    await newBooking.save();
+    res.status(201).json({ message: "Booking request sent successfully!" });
+  } catch (error) {
+    res.status(500).json({ message: "Server error", error });
+  }
+});
+
+// Get bookings for an owner
+app.get('/api/bookings/owner/:email', async (req, res) => {
+  try {
+    const bookings = await Booking.find({ ownerEmail: req.params.email }).sort({ createdAt: -1 });
+    res.status(200).json(bookings);
+  } catch (error) {
+    res.status(500).json({ message: "Server error", error });
+  }
+});
+
+// Get bookings for a renter
+app.get('/api/bookings/renter/:email', async (req, res) => {
+  try {
+    const bookings = await Booking.find({ renterEmail: req.params.email }).sort({ createdAt: -1 });
+    res.status(200).json(bookings);
   } catch (error) {
     res.status(500).json({ message: "Server error", error });
   }
