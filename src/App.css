@@ -36,39 +36,10 @@ body {
   color: #111;
 }
 
-.home-nav-center {
-  display: flex;
-  gap: 30px;
-}
-
-.home-nav-center a {
-  text-decoration: none;
-  color: #555;
-  font-weight: 600;
-  font-size: 0.95rem;
-  transition: color 0.2s;
-}
-
-.home-nav-center a.active, .home-nav-center a:hover {
-  color: #3b49df;
-}
-
-.home-nav-links {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
-
-.user-greeting {
-  font-weight: 700;
-  color: #3b49df;
-  margin-right: 15px;
-}
-
 .btn-primary {
   background-color: #3b49df;
   color: white;
-  padding: 10px 20px;
+  padding: 12px 24px;
   border: none;
   border-radius: 8px;
   cursor: pointer;
@@ -90,385 +61,332 @@ body {
   font-size: 0.95rem;
 }
 
-.btn-outline {
-  background: transparent;
-  color: #3b49df;
-  border: 1px solid #3b49df;
-  padding: 8px 16px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.9rem;
-  transition: 0.2s;
-}
-.btn-outline:hover { background: #3b49df; color: white; }
-
 /* =========================================
-   HOME PAGE (Logged In)
+   AUTH PAGES (GLASSMORPHISM DESIGN)
    ========================================= */
-.home-page {
-  min-height: 100vh;
-  background-color: #f8fafc;
-}
-
-/* Hero */
-.home-hero {
-  padding: 60px 50px 100px;
-  background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
-}
-
-.home-hero h1 {
-  font-size: 2.8rem;
-  color: #111;
-  margin-bottom: 10px;
-}
-
-.home-hero p {
-  color: #444;
-  font-size: 1.1rem;
-}
-
-/* Search Bar */
-.home-search-container {
-  max-width: 1100px;
-  margin: -50px auto 40px;
-  padding: 0 20px;
-  position: relative;
-  z-index: 10;
-}
-
-.home-search-bar {
-  background: white;
-  padding: 20px;
-  border-radius: 16px;
+.auth-page {
   display: flex;
-  gap: 20px;
+  justify-content: center;
   align-items: center;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  min-height: 100vh;
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden;
+  /* Darker gradient so the white glass pops perfectly */
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
 }
 
-.home-search-field {
+/* Decorative Blurred Orbs */
+.glass-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: 0;
+}
+.orb-1 {
+  width: 500px;
+  height: 500px;
+  background: rgba(59, 73, 223, 0.5); 
+  top: -100px;
+  left: -100px;
+}
+.orb-2 {
+  width: 600px;
+  height: 600px;
+  background: rgba(255, 255, 255, 0.15);
+  bottom: -200px;
+  right: -100px;
+}
+
+/* THE GLASS CARD */
+.auth-glass-card {
+  display: flex;
+  background: rgba(255, 255, 255, 0.9); /* Highly frosted white */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 30px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+  
+  width: 100%;
+  max-width: 1050px;
+  min-height: 680px;
+  z-index: 10;
+  overflow: hidden;
+}
+
+/* Left Panel - Form */
+.auth-form-panel {
   flex: 1;
   display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-right: 20px;
-  border-right: 1px solid #eee;
-}
-
-.home-search-field:last-of-type {
-  border-right: none;
-}
-
-.home-search-field .icon {
-  color: #3b49df;
-  font-size: 1.2rem;
-}
-
-.home-search-field div {
-  display: flex;
   flex-direction: column;
-  width: 100%;
+  padding: 30px 50px 60px; /* Padding for top nav */
+  position: relative;
 }
 
-.home-search-field label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #888;
-  margin-bottom: 4px;
-  text-transform: uppercase;
-}
-
-.home-search-field input {
-  border: none;
-  outline: none;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #333;
-  width: 100%;
-}
-
-.home-search-btn {
-  background: #3b49df;
-  color: white;
-  border: none;
-  padding: 16px 30px;
-  border-radius: 12px;
-  font-weight: 700;
-  font-size: 1rem;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  transition: 0.2s;
-}
-.home-search-btn:hover { background: #2d38b3; }
-
-/* Available Cars Grid */
-.home-cars-section {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 40px 20px 80px;
-}
-
-.home-cars-section h2 {
-  font-size: 2rem;
-  color: #111;
-  margin-bottom: 30px;
-}
-
-.home-car-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 30px;
-}
-
-.home-car-card {
-  background: white;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-  transition: transform 0.2s;
-}
-
-.home-car-card:hover {
-  transform: translateY(-5px);
-}
-
-.home-car-card img {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-}
-
-.home-car-card-content {
-  padding: 20px;
-}
-
-.home-car-card-content h3 {
-  font-size: 1.25rem;
-  margin-bottom: 8px;
-  color: #111;
-}
-
-.home-car-location {
-  color: #666;
-  font-size: 0.9rem;
-  margin-bottom: 15px;
-}
-
-.home-car-footer {
+/* Inner Top Nav (Logo & Back Link) */
+.auth-card-nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 15px;
-  padding-top: 15px;
-  border-top: 1px solid #f0f0f0;
-}
-
-.home-car-price {
-  font-size: 1.3rem;
-  font-weight: 800;
-  color: #3b49df;
-}
-
-.home-car-price span {
-  font-size: 0.85rem;
-  color: #888;
-  font-weight: 500;
-}
-
-.home-empty-state {
-  background: white;
-  padding: 60px;
-  border-radius: 16px;
-  text-align: center;
-  color: #666;
-  font-size: 1.1rem;
-  border: 2px dashed #e2e8f0;
-}
-
-/* =========================================
-   BOOKING PAGE (Enhanced)
-   ========================================= */
-.booking-page {
-  min-height: 100vh;
-  background-color: #f8fafc;
-  padding-bottom: 60px;
-}
-
-.booking-container {
-  display: flex;
-  max-width: 1200px;
-  margin: 50px auto;
-  gap: 40px;
-  padding: 0 20px;
-  align-items: flex-start;
-}
-
-.booking-car-card {
-  flex: 1;
-  background: white;
-  border-radius: 24px;
-  overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-  position: sticky;
-  top: 100px;
-}
-
-.booking-car-image {
   width: 100%;
-  height: 320px;
-  object-fit: cover;
+  margin-bottom: 40px;
 }
 
-.booking-car-info {
-  padding: 30px;
-}
-
-.booking-car-info h2 {
-  font-size: 1.8rem;
-  margin-bottom: 10px;
+.auth-logo-inside {
+  font-size: 1.6rem;
+  font-weight: 900;
   color: #111;
+  text-decoration: none;
 }
 
-.car-location {
+.auth-back-link-inside {
+  text-decoration: none;
   color: #666;
-  font-size: 1rem;
-  margin-bottom: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.2s;
 }
 
-.price-tag {
-  font-size: 2rem;
-  font-weight: 800;
+.auth-back-link-inside:hover {
   color: #3b49df;
+}
+
+.auth-form-inner {
+  max-width: 400px;
+  width: 100%;
+  margin: auto 0; /* Centers the form vertically */
+}
+
+.auth-form-inner h2 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #111;
+  margin-bottom: 8px;
+}
+
+.auth-form-inner p {
+  color: #666;
+  margin-bottom: 30px;
+  font-size: 1rem;
+}
+
+/* Role Switcher */
+.glass-role-switcher {
+  display: flex;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 6px;
   margin-bottom: 25px;
 }
 
-.price-tag span {
-  font-size: 1rem;
-  color: #888;
-  font-weight: 500;
-}
-
-.owner-contact-box {
-  background: #f1f5f9;
-  padding: 20px;
-  border-radius: 12px;
-}
-
-.owner-contact-box h4 {
-  margin-bottom: 8px;
-  color: #333;
-}
-
-.owner-contact-box p {
-  color: #555;
-  font-weight: 500;
-}
-
-.booking-form-card {
-  flex: 1.2;
-  background: white;
-  padding: 40px;
-  border-radius: 24px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-}
-
-.booking-form-card h2 {
-  font-size: 2rem;
-  color: #111;
-  margin-bottom: 5px;
-}
-
-.booking-form-card .subtitle {
-  color: #666;
-  margin-bottom: 30px;
-  font-size: 0.95rem;
-}
-
-.message-box {
-  padding: 15px;
+.glass-role-switcher button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: transparent;
   border-radius: 8px;
-  margin-bottom: 20px;
+  cursor: pointer;
   font-weight: 600;
-}
-.message-box.success { background: #dcfce7; color: #166534; }
-.message-box.error { background: #fee2e2; color: #991b1b; }
-
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  font-size: 0.95rem;
+  color: #555;
+  transition: all 0.3s ease;
 }
 
-.input-group {
+.glass-role-switcher button.active {
+  background: white;
+  color: #3b49df;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* Inputs */
+.form-group {
   margin-bottom: 20px;
 }
 
-.input-group label {
+.form-group label {
   display: block;
   margin-bottom: 8px;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #444;
+  color: #333;
 }
 
-.input-group input {
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.glass-input input {
   width: 100%;
-  padding: 14px 16px;
-  border: 1.5px solid #e2e8f0;
+  padding: 15px 15px 15px 48px;
+  background: #f9fafb;
+  border: 1.5px solid #e5e7eb;
   border-radius: 12px;
-  font-size: 1rem;
+  font-size: 0.95rem;
   transition: all 0.2s;
-  background: #f8fafc;
+  color: #111;
 }
 
-.input-group input:focus {
+.input-icon {
+  position: absolute;
+  left: 16px;
+  color: #aaa;
+  font-size: 1rem;
+}
+
+.eye-icon {
+  position: absolute;
+  right: 16px;
+  color: #aaa;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.glass-input input:focus {
   outline: none;
-  border-color: #3b49df;
   background: white;
+  border-color: #3b49df;
   box-shadow: 0 0 0 4px rgba(59, 73, 223, 0.1);
 }
 
-.disabled-input {
-  background-color: #f1f5f9 !important;
-  color: #94a3b8;
-  cursor: not-allowed;
+.auth-error {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
 }
 
-.total-price-box {
-  background: #eef2ff;
-  padding: 20px 25px;
-  border-radius: 16px;
-  margin-top: 25px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border: 1px solid #e0e7ff;
-}
-
-.total-price-box span {
-  font-weight: 600;
-  color: #555;
-}
-
-.total-price-box h3 {
-  color: #3b49df;
-  font-size: 1.8rem;
-}
-
-.confirm-btn {
-  margin-top: 25px;
-  padding: 18px;
-  font-size: 1.1rem;
+.auth-submit-btn {
+  width: 100%;
+  padding: 16px;
+  background: #3b49df;
+  color: white;
+  border: none;
   border-radius: 12px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 10px;
+  box-shadow: 0 10px 20px rgba(59, 73, 223, 0.3);
+}
+
+.auth-submit-btn:hover {
+  background: #2d38b3;
+}
+
+.auth-footer-text {
+  text-align: center;
+  margin-top: 25px;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.auth-footer-text a {
+  color: #3b49df;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Right Panel - Image */
+.auth-image-panel {
+  flex: 1;
+  background: #f3f4f6; /* Clean solid grey for image side */
+  border-left: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px;
+  position: relative;
+}
+
+.auth-image-panel img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  object-fit: contain;
 }
 
 /* =========================================
-   RESPONSIVE
+   HOME PAGE
+   ========================================= */
+.home-page { min-height: 100vh; background-color: #f8fafc; }
+.home-hero { padding: 60px 50px 100px; background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%); }
+.home-hero h1 { font-size: 2.8rem; color: #111; margin-bottom: 10px; }
+.home-hero p { color: #444; font-size: 1.1rem; }
+
+.home-search-container { max-width: 1100px; margin: -50px auto 40px; padding: 0 20px; position: relative; z-index: 10; }
+.home-search-bar { background: white; padding: 20px; border-radius: 16px; display: flex; gap: 20px; align-items: center; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+.home-search-field { flex: 1; display: flex; align-items: center; gap: 12px; padding-right: 20px; border-right: 1px solid #eee; }
+.home-search-field:last-of-type { border-right: none; }
+.home-search-field .icon { color: #3b49df; font-size: 1.2rem; }
+.home-search-field div { display: flex; flex-direction: column; width: 100%; }
+.home-search-field label { font-size: 0.75rem; font-weight: 700; color: #888; margin-bottom: 4px; text-transform: uppercase; }
+.home-search-field input { border: none; outline: none; font-size: 0.95rem; font-weight: 600; color: #333; width: 100%; }
+.home-search-btn { background: #3b49df; color: white; border: none; padding: 16px 30px; border-radius: 12px; font-weight: 700; font-size: 1rem; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: 0.2s; }
+.home-search-btn:hover { background: #2d38b3; }
+
+.home-cars-section { max-width: 1200px; margin: 0 auto; padding: 40px 20px 80px; }
+.home-cars-section h2 { font-size: 2rem; color: #111; margin-bottom: 30px; }
+.home-car-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; }
+.home-car-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.2s; }
+.home-car-card:hover { transform: translateY(-5px); }
+.home-car-card img { width: 100%; height: 220px; object-fit: cover; }
+.home-car-card-content { padding: 20px; }
+.home-car-card-content h3 { font-size: 1.25rem; margin-bottom: 8px; color: #111; }
+.home-car-location { color: #666; font-size: 0.9rem; margin-bottom: 15px; }
+.home-car-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; padding-top: 15px; border-top: 1px solid #f0f0f0; }
+.home-car-price { font-size: 1.3rem; font-weight: 800; color: #3b49df; }
+.home-car-price span { font-size: 0.85rem; color: #888; font-weight: 500; }
+.home-empty-state { background: white; padding: 60px; border-radius: 16px; text-align: center; color: #666; font-size: 1.1rem; border: 2px dashed #e2e8f0; }
+
+/* =========================================
+   BOOKING PAGE
+   ========================================= */
+.booking-page { min-height: 100vh; background-color: #f8fafc; padding-bottom: 60px; }
+.booking-container { display: flex; max-width: 1200px; margin: 50px auto; gap: 40px; padding: 0 20px; align-items: flex-start; }
+.booking-car-card { flex: 1; background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08); position: sticky; top: 100px; }
+.booking-car-image { width: 100%; height: 320px; object-fit: cover; }
+.booking-car-info { padding: 30px; }
+.booking-car-info h2 { font-size: 1.8rem; margin-bottom: 10px; color: #111; }
+.car-location { color: #666; font-size: 1rem; margin-bottom: 20px; }
+.price-tag { font-size: 2rem; font-weight: 800; color: #3b49df; margin-bottom: 25px; }
+.price-tag span { font-size: 1rem; color: #888; font-weight: 500; }
+.owner-contact-box { background: #f1f5f9; padding: 20px; border-radius: 12px; }
+.owner-contact-box h4 { margin-bottom: 8px; color: #333; }
+.owner-contact-box p { color: #555; font-weight: 500; }
+.booking-form-card { flex: 1.2; background: white; padding: 40px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+.booking-form-card h2 { font-size: 2rem; color: #111; margin-bottom: 5px; }
+.booking-form-card .subtitle { color: #666; margin-bottom: 30px; font-size: 0.95rem; }
+.message-box { padding: 15px; border-radius: 8px; margin-bottom: 20px; font-weight: 600; }
+.message-box.success { background: #dcfce7; color: #166534; }
+.message-box.error { background: #fee2e2; color: #991b1b; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.input-group { margin-bottom: 20px; }
+.input-group label { display: block; margin-bottom: 8px; font-size: 0.9rem; font-weight: 600; color: #444; }
+.input-group input { width: 100%; padding: 14px 16px; border: 1.5px solid #e2e8f0; border-radius: 12px; font-size: 1rem; transition: all 0.2s; background: #f8fafc; }
+.input-group input:focus { outline: none; border-color: #3b49df; background: white; box-shadow: 0 0 0 4px rgba(59, 73, 223, 0.1); }
+.disabled-input { background-color: #f1f5f9 !important; color: #94a3b8; cursor: not-allowed; }
+.total-price-box { background: #eef2ff; padding: 20px 25px; border-radius: 16px; margin-top: 25px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #e0e7ff; }
+.total-price-box span { font-weight: 600; color: #555; }
+.total-price-box h3 { color: #3b49df; font-size: 1.8rem; }
+.confirm-btn { margin-top: 25px; padding: 18px; font-size: 1.1rem; border-radius: 12px; }
+
+/* =========================================
+   RESPONSIVE DESIGN
    ========================================= */
 @media (max-width: 900px) {
+  .auth-glass-card { flex-direction: column; min-height: auto; margin-top: 20px; }
+  .auth-form-panel { padding: 30px 25px; }
+  .auth-image-panel { display: none; }
+  .auth-card-nav { margin-bottom: 20px; }
+  
   .home-navbar { padding: 15px 20px; flex-direction: column; gap: 15px; }
   .home-nav-center { display: none; }
   .home-hero { padding: 40px 20px 80px; }
@@ -476,7 +394,7 @@ body {
   .home-search-bar { flex-direction: column; gap: 15px; }
   .home-search-field { border-right: none; border-bottom: 1px solid #eee; padding-bottom: 10px; width: 100%; }
   .home-search-btn { width: 100%; justify-content: center; }
-  
+
   .booking-container { flex-direction: column; margin-top: 20px; }
   .booking-car-card { position: relative; top: 0; width: 100%; }
   .booking-form-card { width: 100%; padding: 25px; }

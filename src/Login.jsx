@@ -5,130 +5,119 @@ import { faEnvelope, faLock, faEye, faEyeSlash } from '@fortawesome/free-solid-s
 
 export default function Login() {
   const navigate = useNavigate();
-  const [role, setRole] = useState('renter');
   const [showPassword, setShowPassword] = useState(false);
-  
-  // Form State
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  const handleLogin = async (e) => {
-    e.preventDefault();
+  const handleLogin = async (event) => {
+    event.preventDefault();
     setErrorMsg('');
+    setLoading(true);
 
     try {
       const response = await fetch('/api/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password, role })
+        body: JSON.stringify({ email: email.trim().toLowerCase(), password })
       });
 
       const data = await response.json();
 
-      if (response.ok) {
-        alert('Login successful!');
-        
-        // Save user info to local storage (basic session management)
-        localStorage.setItem('user', JSON.stringify(data.user));
-        
-        // Redirect based on role
-        if (role === 'owner') {
-          navigate('/owner-dashboard');
-        } else {
-          navigate('/home'); // Send renters to the logged-in Home page
-        }
+      if (!response.ok) {
+        setErrorMsg(data.message || 'Invalid email or password.');
+        return;
+      }
+
+      localStorage.setItem('user', JSON.stringify(data.user));
+
+      if (data.user.role === 'owner') {
+        navigate('/owner-dashboard');
       } else {
-        setErrorMsg(data.message || 'Login failed');
+        navigate('/home');
       }
     } catch (error) {
-      setErrorMsg('Failed to connect to server.');
+      setErrorMsg('Unable to connect to DriveOn. Please try again.');
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <div className="auth-page">
-      <div className="auth-container">
-        
-        <div className="auth-card">
-          <Link to="/" className="back-link">← Back to Home</Link>
-          
-          <h2>Login now</h2>
-          <p>Hi, Welcome back 👋</p>
+      {/* Background Orbs */}
+      <div className="glass-orb orb-1"></div>
+      <div className="glass-orb orb-2"></div>
 
-          <div className="role-toggle">
-            <button 
-              type="button"
-              className={role === 'renter' ? 'active' : ''} 
-              onClick={() => setRole('renter')}
-            >
-              I want to Rent
-            </button>
-            <button 
-              type="button"
-              className={role === 'owner' ? 'active' : ''} 
-              onClick={() => setRole('owner')}
-            >
-              I am an Owner
-            </button>
+      <div className="auth-glass-card">
+        {/* Left Side - Form */}
+        <div className="auth-form-panel">
+          
+          {/* Logo and Back Link INSIDE the card top area */}
+          <div className="auth-card-nav">
+            <Link to="/" className="auth-logo-inside">DriveOn</Link>
+            <Link to="/" className="auth-back-link-inside">← Back to Home</Link>
           </div>
-          
-          <form className="auth-form" onSubmit={handleLogin}>
-            {errorMsg && <p style={{color: 'red', marginBottom: '10px', fontWeight: 'bold'}}>{errorMsg}</p>}
 
-            <div className="input-group">
-              <label>Email</label>
-              <div className="input-with-icon">
-                <FontAwesomeIcon icon={faEnvelope} className="icon" />
-                <input 
-                  type="email" 
-                  placeholder="Enter your email id" 
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required 
-                />
+          <div className="auth-form-inner">
+            <h2>Welcome back!</h2>
+            <p>Sign in to continue your DriveOn journey.</p>
+
+            <form onSubmit={handleLogin}>
+              {errorMsg && <div className="auth-error">{errorMsg}</div>}
+
+              <div className="form-group">
+                <label>Email address</label>
+                <div className="input-wrapper glass-input">
+                  <FontAwesomeIcon icon={faEnvelope} className="input-icon" />
+                  <input
+                    type="email"
+                    placeholder="Enter your email address"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                  />
+                </div>
               </div>
-            </div>
-            
-            <div className="input-group">
-              <label>Password</label>
-              <div className="input-with-icon">
-                <FontAwesomeIcon icon={faLock} className="icon" />
-                <input 
-                  type={showPassword ? "text" : "password"} 
-                  placeholder="Enter your password" 
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required 
-                />
-                <FontAwesomeIcon 
-                  icon={showPassword ? faEyeSlash : faEye} 
-                  className="icon-eye" 
-                  onClick={() => setShowPassword(!showPassword)} 
-                />
+
+              <div className="form-group">
+                <label>Password</label>
+                <div className="input-wrapper glass-input">
+                  <FontAwesomeIcon icon={faLock} className="input-icon" />
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    placeholder="Enter your password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                  />
+                  <FontAwesomeIcon
+                    icon={showPassword ? faEyeSlash : faEye}
+                    className="eye-icon"
+                    onClick={() => setShowPassword(!showPassword)}
+                  />
+                </div>
               </div>
-            </div>
-            
-            <div className="form-options">
-              <label className="checkbox-label">
-                <input type="checkbox" /> 
-                <span>Remember Me</span>
-              </label>
-              <a href="#">Forgot Password?</a>
-            </div>
-            
-            <button type="submit" className="btn-primary w-100">Login</button>
-          </form>
-          
-          <p className="auth-footer">
-            Not registered yet? <Link to="/signup" className="link-text">Create an account</Link>
-          </p>
+
+              <button type="submit" className="auth-submit-btn" disabled={loading}>
+                {loading ? 'Signing in...' : 'Login'}
+              </button>
+            </form>
+
+            <p className="auth-footer-text">
+              Don't have an account? <Link to="/signup">Create an account</Link>
+            </p>
+          </div>
         </div>
 
-        <div className="auth-image">
-          <img src="https://img.freepik.com/free-vector/login-concept-illustration_114360-739.jpg?w=740" alt="Login Illustration" />
+        {/* Right Side - Image */}
+        <div className="auth-image-panel">
+          <img 
+            src="https://img.freepik.com/free-vector/mobile-login-concept-illustration_114360-83.jpg?w=800" 
+            alt="Login Illustration" 
+          />
         </div>
-
       </div>
     </div>
   );
