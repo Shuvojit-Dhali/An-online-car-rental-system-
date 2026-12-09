@@ -5,7 +5,7 @@ import dotenv from 'dotenv';
 import multer from 'multer';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import axios from 'axios'; // Switched from Nodemailer to Axios for Brevo
+import axios from 'axios';
 import bcrypt from 'bcryptjs';
 
 dotenv.config();
@@ -123,7 +123,6 @@ app.post('/api/signup', async (req, res) => {
     const existingUser = await User.findOne({ email });
     if (existingUser) return res.status(409).json({ message: 'Email already exists!' });
 
-    // Hashing password for better security
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
 
@@ -172,7 +171,7 @@ app.post('/api/cars', upload.single('image'), async (req, res) => {
   }
 });
 
-// 4. Get All Cars (Only show cars that are not completely blocked out)
+// 4. Get All Cars
 app.get('/api/all-cars', async (req, res) => {
   try {
     const cars = await Car.find().sort({ _id: -1 });
@@ -192,19 +191,21 @@ app.get('/api/cars/:ownerEmail', async (req, res) => {
   }
 });
 
-// 6. Create Booking (With Overlap Check)
+// 6. Create Booking
 app.post('/api/bookings', async (req, res) => {
   try {
     const { carId, renterEmail, renterPhone, licenseNumber, pickUpDate, returnDate } = req.body;
     
-    const renter = await User.findOne({ email: renterEmail, role: 'renter' });
-    if (!renter) return res.status(403).json({ message: 'Renter account required.' });
+    const renter = await User.findOne({ email: renterEmail });
+    if (!renter) return res.status(403).json({ message: 'User account required.' });
 
     const car = await Car.findById(carId);
     if (!car) return res.status(404).json({ message: 'Car not found.' });
 
-    // === OVERLAP CHECK ===
-    // Check if there is already a CONFIRMED booking for this car that overlaps
+    if (car.ownerEmail === renter.email) {
+      return res.status(400).json({ message: 'You cannot book your own car.' });
+    }
+
     const overlappingBooking = await Booking.findOne({
       carId,
       status: 'Confirmed',
@@ -257,17 +258,16 @@ app.get('/api/bookings/owner/:email', async (req, res) => {
   }
 });
 
-// 8. Confirm Booking (With Double Check for Overlap)
+// 8. Confirm Booking
 app.patch('/api/bookings/:id/confirm', async (req, res) => {
   try {
     const booking = await Booking.findById(req.params.id);
     if (!booking) return res.status(404).json({ message: 'Booking not found.' });
 
-    // Double check for overlap just before confirming
     const overlappingBooking = await Booking.findOne({
       carId: booking.carId,
       status: 'Confirmed',
-      _id: { $ne: booking._id }, // Exclude the current booking
+      _id: { $ne: booking._id },
       $or: [
         { pickUpDate: { $lte: booking.returnDate }, returnDate: { $gte: booking.pickUpDate } }
       ]
@@ -310,6 +310,16 @@ app.patch('/api/bookings/:id/reject', async (req, res) => {
     res.status(200).json({ message: 'Booking rejected.' });
   } catch (error) {
     res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// 10. Get Renter Bookings (NEW)
+app.get('/api/bookings/renter/:email', async (req, res) => {
+  try {
+    const bookings = await Booking.find({ renterEmail: req.params.email }).sort({ _id: -1 });
+    res.status(200).json(bookings);
+  } catch (error) {
+    res.status(500).json({ message: 'Could not load bookings.' });
   }
 });
 

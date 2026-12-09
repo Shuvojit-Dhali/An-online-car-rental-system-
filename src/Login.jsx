@@ -32,11 +32,8 @@ export default function Login() {
 
       localStorage.setItem('user', JSON.stringify(data.user));
 
-      if (data.user.role === 'owner') {
-        navigate('/owner-dashboard');
-      } else {
-        navigate('/home');
-      }
+      // Always navigate to home after login
+      navigate('/home');
     } catch (error) {
       setErrorMsg('Unable to connect to DriveOn. Please try again.');
     } finally {
@@ -46,15 +43,11 @@ export default function Login() {
 
   return (
     <div className="auth-page">
-      {/* Background Orbs */}
       <div className="glass-orb orb-1"></div>
       <div className="glass-orb orb-2"></div>
 
       <div className="auth-glass-card">
-        {/* Left Side - Form */}
         <div className="auth-form-panel">
-          
-          {/* Logo and Back Link INSIDE the card top area */}
           <div className="auth-card-nav">
             <Link to="/" className="auth-logo-inside">DriveOn</Link>
             <Link to="/" className="auth-back-link-inside">← Back to Home</Link>
@@ -111,7 +104,6 @@ export default function Login() {
           </div>
         </div>
 
-        {/* Right Side - Image */}
         <div className="auth-image-panel">
           <img 
             src="https://img.freepik.com/free-vector/mobile-login-concept-illustration_114360-83.jpg?w=800" 

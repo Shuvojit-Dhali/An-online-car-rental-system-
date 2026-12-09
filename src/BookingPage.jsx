@@ -1,17 +1,16 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams, Link } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faMapMarkerAlt,
   faPhone,
   faIdCard,
   faCalendarAlt,
-  faArrowLeft,
   faCarSide,
   faCheckCircle,
-  faInfoCircle,
-  faShieldAlt
+  faTimes
 } from '@fortawesome/free-solid-svg-icons';
+import './Home.css'; // To inherit the beautiful background styling
 
 const today = new Date().toISOString().split('T')[0];
 
@@ -34,7 +33,6 @@ export default function BookingPage() {
 
   useEffect(() => {
     let loggedInUser = null;
-
     try {
       loggedInUser = JSON.parse(localStorage.getItem('user'));
     } catch {
@@ -46,11 +44,6 @@ export default function BookingPage() {
       return;
     }
 
-    if (loggedInUser.role !== 'renter') {
-      navigate(loggedInUser.role === 'owner' ? '/owner-dashboard' : '/login');
-      return;
-    }
-
     setUser(loggedInUser);
 
     const loadCar = async () => {
@@ -58,14 +51,12 @@ export default function BookingPage() {
         const response = await fetch('/api/all-cars');
         const data = await response.json();
 
-        if (!response.ok) {
-          throw new Error(data.message || 'Could not load car details.');
-        }
+        if (!response.ok) throw new Error(data.message || 'Could not load car details.');
 
         const selectedCar = data.find((item) => item._id === carId);
 
         if (!selectedCar) {
-          setMessage('This car could not be found. It may have been removed.');
+          setMessage('This car could not be found.');
           setMessageType('error');
         } else {
           setCar(selectedCar);
@@ -83,23 +74,19 @@ export default function BookingPage() {
 
   const calculateDays = () => {
     if (!pickUpDate || !returnDate) return 0;
-
     const start = new Date(`${pickUpDate}T00:00:00`);
     const end = new Date(`${returnDate}T00:00:00`);
-
     return Math.ceil((end - start) / 86400000);
   };
 
   const calculateTotal = () => {
     if (!car) return 0;
-
     const days = calculateDays();
     return days > 0 ? days * Number(car.price) : 0;
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-
     setMessage('');
     setMessageType('');
 
@@ -132,9 +119,7 @@ export default function BookingPage() {
     try {
       const response = await fetch('/api/bookings', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           carId: car._id,
           renterEmail: user.email,
@@ -148,16 +133,10 @@ export default function BookingPage() {
       const data = await response.json();
 
       if (response.ok) {
-        setMessage(
-          data.message ||
-            'Your booking request has been submitted. Wait for the owner to confirm it.'
-        );
+        setMessage(data.message || 'Your booking request has been submitted. Wait for the owner to confirm it.');
         setMessageType('success');
       } else {
-        setMessage(
-          data.message ||
-            'Your booking request could not be submitted. Please try again.'
-        );
+        setMessage(data.message || 'Your booking request could not be submitted.');
         setMessageType('error');
       }
     } catch (error) {
@@ -169,98 +148,85 @@ export default function BookingPage() {
   };
 
   if (loading || !user) {
-    return <div className="booking-loading">Loading booking details...</div>;
-  }
-
-  if (!car) {
-    return (
-      <div className="booking-loading">
-        <h2>Car not available</h2>
-        <p>{message || 'This car could not be found.'}</p>
-        <Link to="/home" className="btn-primary">Back to cars</Link>
-      </div>
-    );
+    return <div style={{ background: '#111', height: '100vh', color: '#fff', display: 'grid', placeItems: 'center' }}>Loading...</div>;
   }
 
   return (
-    <div className="booking-page">
-      <nav className="home-navbar">
-        <Link to="/home" className="booking-brand">DriveOn</Link>
-        <Link to="/home" className="btn-text back-btn">
-          <FontAwesomeIcon icon={faArrowLeft} /> Back to Home
-        </Link>
-      </nav>
-
-      <div className="booking-heading">
-        <span>DRIVEON RESERVATION</span>
-        <h1>Book your next ride</h1>
-        <p>Review the car details and send a booking request to its owner.</p>
+    <>
+      {/* Background Website (Visible & Dimmed) */}
+      <div className="driveon-home" style={{ filter: 'blur(3px)', pointerEvents: 'none', height: '100vh', overflow: 'hidden' }}>
+        <header className="do-header">
+          <div className="do-brand">
+            <span className="do-brand-icon"><FontAwesomeIcon icon={faCarSide} /><span className="do-brand-accent"></span></span>
+            <span>Drive<span>On</span></span>
+          </div>
+        </header>
+        
+        <div style={{ padding: '50px 10%' }}>
+           <div className="do-hero-content">
+              <div className="do-eyebrow"><span></span> YOUR JOURNEY, YOUR WAY</div>
+              <h1>Find the right car.<br /><span>Enjoy the journey.</span></h1>
+           </div>
+           <div className="do-car-grid" style={{ marginTop: '40px' }}>
+             {[1,2,3].map(i => <div key={i} style={{ height: '300px', background: '#fff', borderRadius: '16px', boxShadow: '0 4px 20px rgba(0,0,0,0.05)' }}></div>)}
+           </div>
+        </div>
       </div>
 
-      <div className="booking-container">
-        <div className="booking-car-card">
-          <div className="booking-image-wrap">
-            <img
-              src={car.image}
-              alt={car.carName}
-              className="booking-car-image"
-            />
-          </div>
+      {/* Floating Modal Overlay */}
+      <div className="booking-modal-overlay">
+        <div className="booking-modal-content">
+          
+          <button className="booking-modal-close" onClick={() => navigate('/home')}>
+            <FontAwesomeIcon icon={faTimes} />
+          </button>
 
-          <div className="booking-car-info">
-            <span className="booking-listing-label">
-              <FontAwesomeIcon icon={faCarSide} /> DRIVEON LISTING
-            </span>
-
-            <h2>{car.carName}</h2>
-
-            <p className="car-location">
-              <FontAwesomeIcon icon={faMapMarkerAlt} /> {car.location}
-            </p>
-
-            <div className="price-tag">
-              ৳ {Number(car.price).toLocaleString('en-BD')}
-              <span> / day</span>
-            </div>
-
-            <div className="booking-owner-info">
-              <h4>Owner contact</h4>
-              <p><FontAwesomeIcon icon={faPhone} /> {car.contact}</p>
-            </div>
-
-            <div className="booking-note">
-              <FontAwesomeIcon icon={faInfoCircle} />
-              Your booking is not final until the car owner confirms your request.
-            </div>
-          </div>
-        </div>
-
-        <div className="booking-form-card">
-          <div className="booking-form-heading">
-            <span>YOUR RESERVATION</span>
-            <h2>Booking details</h2>
-            <p>Enter your contact details and travel dates.</p>
-          </div>
+          <span className="booking-kicker">RESERVE YOUR CAR</span>
+          <h2 className="booking-title">{car?.carName}</h2>
+          <p className="booking-price">৳{Number(car?.price).toLocaleString('en-BD')} per day</p>
 
           {message && (
-            <div className={`booking-feedback ${messageType}`}>
-              <FontAwesomeIcon
-                icon={messageType === 'success' ? faCheckCircle : faInfoCircle}
-              />
-              <span>{message}</span>
+            <div style={{
+              padding: '10px', borderRadius: '8px', marginBottom: '15px', fontSize: '12px', fontWeight: '600',
+              background: messageType === 'success' ? '#e8f5e9' : '#ffebee',
+              color: messageType === 'success' ? '#2e7d32' : '#c62828'
+            }}>
+              {message}
             </div>
           )}
 
-          {messageType !== 'success' && (
-            <form onSubmit={handleSubmit} className="auth-form">
-              <div className="booking-user-summary">
-                <div>
-                  <span>Renter name</span>
-                  <strong>{user.name}</strong>
+          {messageType !== 'success' ? (
+            <form onSubmit={handleSubmit} className="booking-form">
+              
+              <div className="input-group">
+                <label><FontAwesomeIcon icon={faMapMarkerAlt} /> Pickup location</label>
+                <input type="text" disabled value="e.g. Dhaka Airport" className="disabled-input" />
+              </div>
+
+              <div className="form-row">
+                <div className="input-group">
+                  <label><FontAwesomeIcon icon={faCalendarAlt} /> Pickup date</label>
+                  <input
+                    type="date"
+                    min={today}
+                    value={pickUpDate}
+                    onChange={(e) => {
+                      setPickUpDate(e.target.value);
+                      if (returnDate && e.target.value >= returnDate) setReturnDate('');
+                    }}
+                    required
+                  />
                 </div>
-                <div>
-                  <span>Email address</span>
-                  <strong>{user.email}</strong>
+
+                <div className="input-group">
+                  <label><FontAwesomeIcon icon={faCalendarAlt} /> Return date</label>
+                  <input
+                    type="date"
+                    min={pickUpDate || today}
+                    value={returnDate}
+                    onChange={(e) => setReturnDate(e.target.value)}
+                    required
+                  />
                 </div>
               </div>
 
@@ -280,7 +246,7 @@ export default function BookingPage() {
                   <label><FontAwesomeIcon icon={faIdCard} /> Driving license</label>
                   <input
                     type="text"
-                    placeholder="Enter license number"
+                    placeholder="License number"
                     value={licenseNumber}
                     onChange={(e) => setLicenseNumber(e.target.value)}
                     required
@@ -288,77 +254,26 @@ export default function BookingPage() {
                 </div>
               </div>
 
-              <div className="booking-date-heading">
-                <FontAwesomeIcon icon={faCalendarAlt} />
-                Select rental dates
+              <div className="booking-total-box">
+                <span>Estimated total</span>
+                <strong>৳{calculateTotal().toLocaleString('en-BD')}</strong>
               </div>
 
-              <div className="form-row">
-                <div className="input-group">
-                  <label>Pickup date</label>
-                  <input
-                    type="date"
-                    min={today}
-                    value={pickUpDate}
-                    onChange={(e) => {
-                      setPickUpDate(e.target.value);
-                      if (returnDate && e.target.value >= returnDate) {
-                        setReturnDate('');
-                      }
-                    }}
-                    required
-                  />
-                </div>
-
-                <div className="input-group">
-                  <label>Return date</label>
-                  <input
-                    type="date"
-                    min={pickUpDate || today}
-                    value={returnDate}
-                    onChange={(e) => setReturnDate(e.target.value)}
-                    required
-                  />
-                </div>
-              </div>
-
-              <div className="booking-price-summary">
-                <div>
-                  <span>Rental duration</span>
-                  <strong>{calculateDays() > 0 ? `${calculateDays()} day(s)` : 'Select dates'}</strong>
-                </div>
-                <div>
-                  <span>Daily rate</span>
-                  <strong>৳ {Number(car.price).toLocaleString('en-BD')}</strong>
-                </div>
-                <div className="booking-grand-total">
-                  <span>Estimated total</span>
-                  <strong>৳ {calculateTotal().toLocaleString('en-BD')}</strong>
-                </div>
-              </div>
-
-              <button
-                type="submit"
-                className="btn-primary w-100 confirm-btn"
-                disabled={submitting}
-              >
-                {submitting ? 'Sending request...' : 'Send booking request'}
+              <button type="submit" className="booking-submit-btn" disabled={submitting}>
+                {submitting ? 'Sending...' : 'Confirm booking request'}
               </button>
-
-              <p className="booking-secure-note">
-                <FontAwesomeIcon icon={faShieldAlt} />
-                Your request will be sent to the car owner for approval.
-              </p>
             </form>
-          )}
-
-          {messageType === 'success' && (
-            <div className="booking-success-actions">
-              <Link to="/home" className="btn-primary">Explore more cars</Link>
+          ) : (
+            <div style={{ textAlign: 'center', padding: '20px 0' }}>
+              <FontAwesomeIcon icon={faCheckCircle} style={{ fontSize: '48px', color: '#166534', marginBottom: '20px' }} />
+              <h3 style={{ marginBottom: '10px' }}>Booking Requested!</h3>
+              <p style={{ color: '#666', fontSize: '14px', marginBottom: '20px' }}>Your request has been sent to the owner. You will receive an email once it is confirmed.</p>
+              <button onClick={() => navigate('/home')} className="booking-submit-btn">Back to Home</button>
             </div>
           )}
+
         </div>
       </div>
-    </div>
+    </>
   );
 }

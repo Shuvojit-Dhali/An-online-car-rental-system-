@@ -56,7 +56,6 @@ export default function Signup() {
       <div className="auth-glass-card">
         <div className="auth-form-panel">
           
-          {/* Logo and Back Link INSIDE the card */}
           <div className="auth-card-nav">
             <Link to="/" className="auth-logo-inside">DriveOn</Link>
             <Link to="/" className="auth-back-link-inside">← Back to Home</Link>

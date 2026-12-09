@@ -1,313 +1,208 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import {
+import { 
   faCarSide,
-  faMapMarkerAlt,
-  faCalendarAlt,
+  faArrowRight, 
   faSearch,
-  faCheckCircle,
   faShieldAlt,
-  faClock,
-  faArrowRight,
-  faMoneyBillWave,
-  faUserCircle,
+  faStar,
+  faKey,
+  faCalendarCheck,
+  faChevronRight
 } from '@fortawesome/free-solid-svg-icons';
 import './Landing.css';
 
-const today = new Date().toISOString().split('T')[0];
-
-const features = [
-  {
-    icon: faCarSide,
-    title: 'A car for every journey',
-    text: 'Compare economy, comfort and premium cars in one place.',
-  },
-  {
-    icon: faClock,
-    title: 'Simple booking',
-    text: 'Choose a car, select your dates and send a request in a few steps.',
-  },
-  {
-    icon: faShieldAlt,
-    title: 'Owner confirmation',
-    text: 'Know when the owner approves your booking before you travel.',
-  },
-];
-
-const commitments = [
-  {
-    icon: faShieldAlt,
-    title: 'Owner-confirmed bookings',
-    text: 'Every reservation is approved by the car owner before it is final.',
-  },
-  {
-    icon: faCalendarAlt,
-    title: 'Protected availability',
-    text: 'A car confirmed for certain dates cannot be booked by another renter for those dates.',
-  },
-  {
-    icon: faMoneyBillWave,
-    title: 'Clear daily pricing',
-    text: 'Daily rates are shown in BDT before you confirm your booking.',
-  },
-  {
-    icon: faUserCircle,
-    title: 'Easy for everyone',
-    text: 'A simple sign-up and booking flow for renters and car owners alike.',
-  },
-];
-
 export default function Landing() {
-  const navigate = useNavigate();
-
-  const [location, setLocation] = useState('');
-  const [pickUpDate, setPickUpDate] = useState('');
-  const [returnDate, setReturnDate] = useState('');
-  const [searchError, setSearchError] = useState('');
-
-  const handleSearch = (event) => {
-    event.preventDefault();
-
-    if ((pickUpDate && !returnDate) || (!pickUpDate && returnDate)) {
-      setSearchError('Please select both pickup and return dates.');
-      return;
-    }
-
-    if (pickUpDate && returnDate && returnDate <= pickUpDate) {
-      setSearchError('Return date must be after the pickup date.');
-      return;
-    }
-
-    setSearchError('');
-    // Available cars are shown after sign-in, so the search is passed to the login page.
-    navigate('/login', { state: { location, pickUpDate, returnDate } });
-  };
-
   return (
     <div className="landing-page">
-      <header className="landing-navbar">
-        <div className="landing-wrap">
-          <div className="landing-glass landing-navbar-inner">
-            <Link to="/" className="landing-brand">
-              <span className="landing-brand-icon">
-                <FontAwesomeIcon icon={faCarSide} />
-              </span>
-              <span>
-                Drive<span className="landing-brand-on">On</span>
-              </span>
-            </Link>
+      {/* Background Mesh Gradient */}
+      <div className="glow-top"></div>
+      <div className="glow-bottom"></div>
 
-            <nav className="landing-nav-links">
-              <a href="#top">Home</a>
-              <a href="#cars">Cars</a>
-              <a href="#about">About</a>
-              <a href="#contact">Contact</a>
-            </nav>
-
-            <div className="landing-nav-actions">
-              <Link to="/login" className="landing-signin">Sign In</Link>
-              <Link to="/signup" className="landing-signup">Sign Up</Link>
-            </div>
-          </div>
+      {/* Navbar */}
+      <nav className="landing-nav">
+        <Link to="/" className="do-brand">
+          <span className="do-brand-icon">
+            <FontAwesomeIcon icon={faCarSide} />
+            <span className="do-brand-accent"></span>
+          </span>
+          <span style={{ color: '#fff' }}>Drive<span style={{ color: '#8b85ff' }}>On</span></span>
+        </Link>
+        <div className="landing-nav-links">
+          <a href="#how-it-works" className="nav-btn-text">How it works</a>
+          <a href="#brands" className="nav-btn-text">Brands</a>
+          <Link to="/login" className="nav-btn-text">Sign In</Link>
+          <Link to="/signup" className="nav-btn-primary">Sign Up</Link>
         </div>
-      </header>
+      </nav>
 
-      <main>
-        <section className="landing-hero" id="top">
-          <div className="landing-wrap landing-hero-inner">
-            <div className="landing-hero-text">
-              <div className="landing-eyebrow">Your journey, your way</div>
-
-              <h1>Looking for modern cars to rent in DriveOn?</h1>
-
-              <p>
-                Find the perfect ride for your next trip. We offer a wide range
-                of cars from luxury to economy in Bangladesh.
-              </p>
-
-              <Link to="/signup" className="landing-cta">
-                Book now <FontAwesomeIcon icon={faArrowRight} />
-              </Link>
-
-              <div className="landing-points">
-                <span>
-                  <FontAwesomeIcon icon={faCheckCircle} /> Easy booking
-                </span>
-                <span>
-                  <FontAwesomeIcon icon={faCheckCircle} /> Owner-confirmed reservations
-                </span>
-              </div>
+      {/* Main Hero Section */}
+      <main className="landing-main">
+        <div className="landing-hero">
+          
+          <div className="hero-content">
+            <div className="hero-badge">
+              <span className="badge-dot"></span>
+              #1 Premium Car Rental Platform
             </div>
-
-            <div className="landing-hero-visual">
-              <div className="landing-glass landing-hero-card">
-                <img
-                  src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&q=80&w=1100"
-                  alt="Modern car available for rent in DriveOn"
-                />
-              </div>
-
-              <div className="landing-glass landing-float-badge">
-                <span className="landing-float-icon">
-                  <FontAwesomeIcon icon={faCarSide} />
-                </span>
-                <div>
-                  <strong>Find your ride</strong>
-                  <small>Choose from listed cars</small>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <div className="landing-wrap">
-          <form className="landing-glass landing-search" onSubmit={handleSearch}>
-            <div className="landing-field">
-              <FontAwesomeIcon icon={faMapMarkerAlt} className="landing-field-icon" />
-              <div>
-                <label htmlFor="landing-location">Pickup location</label>
-                <input
-                  id="landing-location"
-                  type="text"
-                  placeholder="Dhaka, Bangladesh"
-                  value={location}
-                  onChange={(e) => setLocation(e.target.value)}
-                />
-              </div>
-            </div>
-
-            <div className="landing-field">
-              <FontAwesomeIcon icon={faCalendarAlt} className="landing-field-icon" />
-              <div>
-                <label htmlFor="landing-pickup">Pickup date</label>
-                <input
-                  id="landing-pickup"
-                  type="date"
-                  min={today}
-                  value={pickUpDate}
-                  onChange={(e) => setPickUpDate(e.target.value)}
-                />
-              </div>
-            </div>
-
-            <div className="landing-field">
-              <FontAwesomeIcon icon={faCalendarAlt} className="landing-field-icon" />
-              <div>
-                <label htmlFor="landing-return">Return date</label>
-                <input
-                  id="landing-return"
-                  type="date"
-                  min={pickUpDate || today}
-                  value={returnDate}
-                  onChange={(e) => setReturnDate(e.target.value)}
-                />
-              </div>
-            </div>
-
-            <button type="submit" className="landing-search-btn">
-              <FontAwesomeIcon icon={faSearch} />
-              Search
-            </button>
-
-            {searchError && <p className="landing-search-error">{searchError}</p>}
-          </form>
-        </div>
-
-        <section className="landing-section" id="cars">
-          <div className="landing-wrap">
-            <span className="landing-section-kicker">Why DriveOn</span>
-            <h2>Everything you need for a smooth rental</h2>
-            <p className="landing-section-intro">
-              Browse listed cars, book in a few steps and travel with confidence.
+            
+            <h1>Looking for Modern Cars to Rent here in DriveOn?</h1>
+            
+            <p>
+              Find the perfect vehicle for your journey. We provide a seamless 
+              booking experience with premium cars from trusted local owners.
             </p>
 
-            <div className="landing-feature-grid">
-              {features.map((item) => (
-                <article className="landing-glass landing-feature" key={item.title}>
-                  <span className="landing-feature-icon">
-                    <FontAwesomeIcon icon={item.icon} />
-                  </span>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </article>
-              ))}
+            <div className="hero-actions">
+              <Link to="/signup" className="btn-hero-primary">
+                Book Now <FontAwesomeIcon icon={faArrowRight} />
+              </Link>
+              <Link to="/login" className="btn-hero-secondary">
+                Explore Fleet
+              </Link>
+            </div>
+
+            <div className="hero-trust">
+              <div className="trust-avatars">
+                <span>A</span><span>M</span><span>S</span><span>+</span>
+              </div>
+              <p>Trusted by <strong>2,000+</strong> happy renters</p>
             </div>
           </div>
-        </section>
 
-        <section className="landing-section" id="about">
-          <div className="landing-wrap">
-            <div className="landing-glass landing-about-panel">
-              <div className="landing-about-intro">
-                <span className="landing-section-kicker">About DriveOn</span>
-                <h2>A reliable way to rent a car in Bangladesh</h2>
-                <p>
-                  DriveOn connects renters with car owners on one transparent
-                  platform. Browse listed cars, request the dates you need and
-                  travel with a booking the owner has confirmed.
-                </p>
-
-                <div className="landing-about-actions">
-                  <Link to="/signup" className="landing-cta">
-                    Create an account
-                  </Link>
-                  <Link to="/login" className="landing-cta-secondary">
-                    Sign in
-                  </Link>
+          {/* Redesigned Figma-Style Hero Visuals */}
+          <div className="hero-visuals">
+            {/* V-Shape Background Cutout */}
+            <div className="figma-v-shape"></div>
+            
+            <div className="floating-car-card">
+              <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1000&q=80" alt="Luxury Car" />
+              <div className="car-card-info">
+                <div>
+                  <h3>Corvette Stingray</h3>
+                  <p>Sport • Auto • 2 Seats</p>
                 </div>
               </div>
+            </div>
 
-              <ul className="landing-commitments">
-                {commitments.map((item) => (
-                  <li key={item.title}>
-                    <span className="landing-commit-icon">
-                      <FontAwesomeIcon icon={item.icon} />
-                    </span>
-                    <div>
-                      <strong>{item.title}</strong>
-                      <small>{item.text}</small>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+            <div className="floating-ui-card rating-card">
+              <FontAwesomeIcon icon={faStar} className="star-icon" />
+              <div>
+                <strong>4.9/5</strong>
+                <span>Excellent Rating</span>
+              </div>
+            </div>
+
+            <div className="floating-ui-card verified-card">
+              <FontAwesomeIcon icon={faShieldAlt} className="shield-icon" />
+              <div>
+                <strong>100% Verified</strong>
+                <span>Trusted Owners</span>
+              </div>
             </div>
           </div>
-        </section>
+
+        </div>
       </main>
 
-      <footer className="landing-footer" id="contact">
-        <div className="landing-wrap">
-          <div className="landing-glass landing-footer-inner">
-            <div className="landing-footer-brand">
-              <Link to="/" className="landing-brand">
-                <span className="landing-brand-icon">
-                  <FontAwesomeIcon icon={faCarSide} />
-                </span>
-                <span>
-                  Drive<span className="landing-brand-on">On</span>
-                </span>
-              </Link>
-              <p>Reliable car rentals for every journey in Bangladesh.</p>
-            </div>
-
-            <div className="landing-footer-col">
-              <strong>Explore</strong>
-              <a href="#top">Home</a>
-              <a href="#cars">Cars</a>
-              <a href="#about">About</a>
-            </div>
-
-            <div className="landing-footer-col">
-              <strong>Account</strong>
-              <Link to="/login">Sign in</Link>
-              <Link to="/signup">Create account</Link>
-            </div>
+      {/* How It Works Section */}
+      <section className="landing-section" id="how-it-works">
+        <div className="section-header">
+          <span className="section-kicker">SIMPLE PROCESS</span>
+          <h2>Rent a car in 3 steps</h2>
+          <p>Get on the road quickly with our streamlined booking experience.</p>
+        </div>
+        
+        <div className="steps-grid">
+          <div className="step-card">
+            <span className="step-number">01</span>
+            <div className="step-icon"><FontAwesomeIcon icon={faSearch} /></div>
+            <h3>Find your car</h3>
+            <p>Browse our extensive fleet of premium vehicles and find the perfect match for your trip.</p>
           </div>
+          <div className="step-card">
+            <span className="step-number">02</span>
+            <div className="step-icon"><FontAwesomeIcon icon={faCalendarCheck} /></div>
+            <h3>Book your dates</h3>
+            <p>Select your pickup and return dates, and submit your driver details securely.</p>
+          </div>
+          <div className="step-card">
+            <span className="step-number">03</span>
+            <div className="step-icon"><FontAwesomeIcon icon={faKey} /></div>
+            <h3>Get the keys</h3>
+            <p>Once the owner confirms, meet up, grab the keys, and enjoy your journey!</p>
+          </div>
+        </div>
+      </section>
 
-          <p className="landing-copyright">
-            © {new Date().getFullYear()} DriveOn. All rights reserved.
-          </p>
+      {/* Popular Brands Section */}
+      <section className="landing-section" id="brands">
+        <div className="section-header">
+          <span className="section-kicker">EXPLORE OUR FLEET</span>
+          <h2>Browse by Brand</h2>
+          <p>We offer a wide variety of vehicles from the most trusted manufacturers.</p>
+        </div>
+
+        <div className="brands-grid">
+          {['Toyota', 'Honda', 'Nissan', 'Mitsubishi', 'BMW', 'Mercedes'].map((brand, i) => (
+            <Link to="/login" key={i} className="brand-card">
+              <span className="brand-name">{brand}</span>
+              <FontAwesomeIcon icon={faChevronRight} className="brand-arrow" />
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="landing-cta">
+        <div className="cta-content">
+          <h2>Ready to hit the road?</h2>
+          <p>Join thousands of renters and car owners in the most trusted community.</p>
+          <div className="cta-actions">
+            <Link to="/signup" className="btn-hero-primary">
+              Create an Account <FontAwesomeIcon icon={faArrowRight} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="landing-footer">
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <Link to="/" className="do-brand">
+              <span className="do-brand-icon">
+                <FontAwesomeIcon icon={faCarSide} />
+                <span className="do-brand-accent"></span>
+              </span>
+              <span style={{ color: '#fff' }}>Drive<span style={{ color: '#8b85ff' }}>On</span></span>
+            </Link>
+            <p>The most trusted peer-to-peer car rental marketplace. Find your ride, enjoy your journey.</p>
+          </div>
+          
+          <div className="footer-links">
+            <h4>Platform</h4>
+            <Link to="/login">Browse Cars</Link>
+            <Link to="/signup">Become an Owner</Link>
+            <a href="#how-it-works">How it works</a>
+          </div>
+          
+          <div className="footer-links">
+            <h4>Support</h4>
+            <a href="#help">Help Center</a>
+            <a href="#terms">Terms of Service</a>
+            <a href="#privacy">Privacy Policy</a>
+          </div>
+          
+          <div className="footer-links">
+            <h4>Contact</h4>
+            <a href="mailto:support@driveon.com">support@driveon.com</a>
+            <a href="tel:01621214891">01621214891</a>
+            <p>Dhaka, Bangladesh</p>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <p>© {new Date().getFullYear()} DriveOn. All rights reserved.</p>
         </div>
       </footer>
     </div>
