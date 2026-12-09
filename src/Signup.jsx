@@ -50,10 +50,12 @@ export default function Signup() {
 
   return (
     <div className="auth-page">
+      {/* Soft Ambient Glows */}
       <div className="glass-orb orb-1"></div>
       <div className="glass-orb orb-2"></div>
 
       <div className="auth-glass-card">
+        {/* Left Side - Form */}
         <div className="auth-form-panel">
           
           <div className="auth-card-nav">
@@ -162,6 +164,7 @@ export default function Signup() {
           </div>
         </div>
 
+        {/* Right Side - Illustration */}
         <div className="auth-image-panel">
           <img 
             src="https://img.freepik.com/free-vector/sign-up-concept-illustration_114360-7865.jpg?w=800" 
