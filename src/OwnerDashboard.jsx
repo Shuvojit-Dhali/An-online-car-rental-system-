@@ -17,7 +17,6 @@ import {
   faCarSide
 } from '@fortawesome/free-solid-svg-icons';
 import './OwnerDashboard.css';
-import './Home.css'; // Ensure Home styles are loaded for the logo
 
 export default function OwnerDashboard() {
   const navigate = useNavigate();
@@ -213,19 +212,18 @@ export default function OwnerDashboard() {
 
   return (
     <div className="dashboard-page">
-      <nav className="home-navbar" style={{ padding: '20px 50px' }}>
-        
-        {/* FIXED LOGO - EXACT MATCH TO HOME PAGE */}
-        <Link to="/home" className="do-brand" style={{ textDecoration: 'none' }}>
+      <nav className="home-navbar">
+        {/* MATCHING HOME PAGE LOGO */}
+        <Link to="/home" className="do-brand">
           <span className="do-brand-icon">
             <FontAwesomeIcon icon={faCarSide} />
             <span className="do-brand-accent"></span>
           </span>
-          <span style={{ color: '#292833', fontSize: '24px' }}>Drive<span style={{ color: '#5149c9' }}>On</span></span>
+          <span>Drive<span>On</span></span>
         </Link>
         
         <div className="home-nav-links">
-          <span className="user-greeting" style={{ color: '#555' }}>Hi, {user.name}</span>
+          <span className="user-greeting">Hi, {user.name}</span>
           <button onClick={handleLogout} className="btn-text">Logout</button>
         </div>
       </nav>

@@ -16,6 +16,47 @@ body {
 }
 
 /* =========================================
+   GLOBAL LOGO STYLES (Fix for all pages)
+   ========================================= */
+.do-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #111;
+}
+
+.do-brand > span:last-child > span {
+  color: #5149c9;
+}
+
+.do-brand-icon {
+  height: 39px;
+  width: 39px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: linear-gradient(135deg, #5149c9, #4038ad);
+  font-size: 18px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(81, 73, 201, 0.3);
+}
+
+.do-brand-accent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: #f28a4b;
+}
+
+/* =========================================
    SHARED NAVBAR & BUTTONS
    ========================================= */
 .home-navbar {
@@ -29,8 +70,6 @@ body {
   top: 0;
   z-index: 100;
 }
-
-.home-navbar h2 { font-size: 1.6rem; font-weight: 800; color: #111; }
 
 .btn-primary {
   background-color: #5149c9;
@@ -68,11 +107,9 @@ body {
   padding: 40px 20px;
   position: relative;
   overflow: hidden;
-  /* Soft Slate/Gray gradient matching your Figma screenshot */
   background: linear-gradient(135deg, #64748b 0%, #475569 100%);
 }
 
-/* Soft Ambient Glows */
 .glass-orb {
   position: absolute;
   border-radius: 50%;
@@ -80,29 +117,15 @@ body {
   z-index: 0;
   pointer-events: none;
 }
-.orb-1 {
-  width: 600px;
-  height: 600px;
-  background: rgba(255, 255, 255, 0.1); 
-  top: -150px;
-  left: -100px;
-}
-.orb-2 {
-  width: 500px;
-  height: 500px;
-  background: rgba(81, 73, 201, 0.2);
-  bottom: -150px;
-  right: -100px;
-}
+.orb-1 { width: 600px; height: 600px; background: rgba(255, 255, 255, 0.1); top: -150px; left: -100px; }
+.orb-2 { width: 500px; height: 500px; background: rgba(81, 73, 201, 0.2); bottom: -150px; right: -100px; }
 
-/* THE MAIN AUTH CARD */
 .auth-glass-card {
   display: flex;
-  background: rgba(255, 255, 255, 0.95); /* Solid white like Figma */
+  background: rgba(255, 255, 255, 0.95);
   border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 24px;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-  
   width: 100%;
   max-width: 1000px;
   min-height: 650px;
@@ -110,349 +133,66 @@ body {
   overflow: hidden;
 }
 
-/* Left Panel - Form */
-.auth-form-panel {
-  flex: 1.1;
-  display: flex;
-  flex-direction: column;
-  padding: 40px 60px;
-  position: relative;
-  z-index: 2;
-  background: #ffffff;
-}
+.auth-form-panel { flex: 1.1; display: flex; flex-direction: column; padding: 40px 60px; position: relative; z-index: 2; background: #ffffff; }
+.auth-card-nav { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 30px; }
+.auth-logo-inside { font-size: 1.5rem; font-weight: 900; color: #111; text-decoration: none; letter-spacing: -0.5px; }
+.auth-back-link-inside { text-decoration: none; color: #888; font-size: 0.9rem; font-weight: 600; transition: color 0.2s; }
+.auth-back-link-inside:hover { color: #111; }
 
-.auth-card-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  margin-bottom: 30px;
-}
+.auth-form-inner { max-width: 380px; width: 100%; margin: auto 0; }
+.auth-form-inner h2 { font-size: 2.2rem; font-weight: 800; color: #111; margin-bottom: 8px; }
+.auth-form-inner p { color: #666; margin-bottom: 30px; font-size: 0.95rem; }
 
-.auth-logo-inside {
-  font-size: 1.5rem;
-  font-weight: 900;
-  color: #111;
-  text-decoration: none;
-  letter-spacing: -0.5px;
-}
+.glass-role-switcher { display: flex; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 12px; padding: 6px; margin-bottom: 25px; }
+.glass-role-switcher button { flex: 1; padding: 12px; border: none; background: transparent; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9rem; color: #64748b; transition: all 0.3s ease; }
+.glass-role-switcher button.active { background: #fff; color: #111; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
 
-.auth-back-link-inside {
-  text-decoration: none;
-  color: #888;
-  font-size: 0.9rem;
-  font-weight: 600;
-  transition: color 0.2s;
-}
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 8px; font-size: 0.85rem; font-weight: 700; color: #333; }
+.input-wrapper { position: relative; display: flex; align-items: center; }
+.glass-input input { width: 100%; padding: 14px 16px 14px 48px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; font-size: 0.95rem; color: #111; transition: all 0.2s; }
+.input-icon { position: absolute; left: 16px; color: #94a3b8; font-size: 1rem; }
+.eye-icon { position: absolute; right: 16px; color: #94a3b8; cursor: pointer; font-size: 1rem; transition: color 0.2s; }
+.eye-icon:hover { color: #111; }
+.glass-input input:focus { outline: none; background: #fff; border-color: #5149c9; box-shadow: 0 0 0 4px rgba(81, 73, 201, 0.1); }
 
-.auth-back-link-inside:hover {
-  color: #111;
-}
-
-.auth-form-inner {
-  max-width: 380px;
-  width: 100%;
-  margin: auto 0;
-}
-
-.auth-form-inner h2 {
-  font-size: 2.2rem;
-  font-weight: 800;
-  color: #111;
-  margin-bottom: 8px;
-}
-
-.auth-form-inner p {
-  color: #666;
-  margin-bottom: 30px;
-  font-size: 0.95rem;
-}
-
-/* Role Switcher (Signup only) */
-.glass-role-switcher {
-  display: flex;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 6px;
-  margin-bottom: 25px;
-}
-
-.glass-role-switcher button {
-  flex: 1;
-  padding: 12px;
-  border: none;
-  background: transparent;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: #64748b;
-  transition: all 0.3s ease;
-}
-
-.glass-role-switcher button.active {
-  background: #fff;
-  color: #111;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
-
-/* Inputs */
-.form-group {
-  margin-bottom: 20px;
-}
-
-.form-group label {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #333;
-}
-
-.input-wrapper {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.glass-input input {
-  width: 100%;
-  padding: 14px 16px 14px 48px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  font-size: 0.95rem;
-  color: #111;
-  transition: all 0.2s;
-}
-
-.input-icon {
-  position: absolute;
-  left: 16px;
-  color: #94a3b8;
-  font-size: 1rem;
-}
-
-.eye-icon {
-  position: absolute;
-  right: 16px;
-  color: #94a3b8;
-  cursor: pointer;
-  font-size: 1rem;
-  transition: color 0.2s;
-}
-
-.eye-icon:hover {
-  color: #111;
-}
-
-.glass-input input:focus {
-  outline: none;
-  background: #fff;
-  border-color: #5149c9;
-  box-shadow: 0 0 0 4px rgba(81, 73, 201, 0.1);
-}
-
-.auth-error {
-  background: #fee2e2;
-  border: 1px solid #fca5a5;
-  color: #991b1b;
-  padding: 12px;
-  border-radius: 8px;
-  margin-bottom: 20px;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.auth-submit-btn {
-  width: 100%;
-  padding: 16px;
-  background: #5149c9;
-  color: white;
-  border: none;
-  border-radius: 10px;
-  font-size: 1rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.3s;
-  margin-top: 10px;
-  box-shadow: 0 10px 20px rgba(81, 73, 201, 0.2);
-}
-
-.auth-submit-btn:hover {
-  background: #4038ad;
-  transform: translateY(-2px);
-}
-
-.auth-footer-text {
-  text-align: center;
-  margin-top: 25px;
-  color: #64748b;
-  font-size: 0.9rem;
-}
-
-.auth-footer-text a {
-  color: #5149c9;
-  font-weight: 700;
-  text-decoration: none;
-}
+.auth-error { background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; padding: 12px; border-radius: 8px; margin-bottom: 20px; font-size: 0.9rem; font-weight: 600; }
+.auth-submit-btn { width: 100%; padding: 16px; background: #5149c9; color: white; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.3s; margin-top: 10px; box-shadow: 0 10px 20px rgba(81, 73, 201, 0.2); }
+.auth-submit-btn:hover { background: #4038ad; transform: translateY(-2px); }
+.auth-footer-text { text-align: center; margin-top: 25px; color: #64748b; font-size: 0.9rem; }
+.auth-footer-text a { color: #5149c9; font-weight: 700; text-decoration: none; }
 .auth-footer-text a:hover { text-decoration: underline; }
 
-/* Right Panel - Illustration */
-.auth-image-panel {
-  flex: 1;
-  background: #f1f5f9; /* Soft gray background matching Figma */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  padding: 40px;
-  overflow: hidden;
-}
-
-/* MAGIC TRICK TO BLEND THE WHITE ILLUSTRATION BACKGROUND */
-.auth-image-panel img {
-  width: 100%;
-  max-width: 400px;
-  height: auto;
-  object-fit: contain;
-  position: relative;
-  z-index: 2;
-  /* Multiply blends the white box perfectly into the #f1f5f9 gray background */
-  mix-blend-mode: multiply;
-  /* Soft drop shadow for depth */
-  filter: drop-shadow(0 20px 30px rgba(0,0,0,0.1));
-}
+.auth-image-panel { flex: 1; background: #f1f5f9; display: flex; justify-content: center; align-items: center; position: relative; padding: 40px; overflow: hidden; }
+.auth-image-panel img { width: 100%; max-width: 400px; height: auto; object-fit: contain; position: relative; z-index: 2; mix-blend-mode: multiply; filter: drop-shadow(0 20px 30px rgba(0,0,0,0.1)); }
 
 /* =========================================
    BOOKING MODAL (FLOATING OVER WEBSITE)
    ========================================= */
 .booking-modal-overlay {
-  position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  padding: 20px;
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9999; padding: 20px;
 }
 
-.booking-modal-content {
-  background: #fff;
-  border-radius: 20px;
-  width: 100%;
-  max-width: 480px;
-  padding: 35px;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
-  position: relative;
-}
-
-.booking-modal-close {
-  position: absolute;
-  top: 24px; right: 24px;
-  background: #f1f5f9; border: none; border-radius: 50%;
-  width: 32px; height: 32px;
-  display: grid; place-items: center;
-  cursor: pointer; color: #333; transition: background 0.2s;
-}
+.booking-modal-content { background: #fff; border-radius: 20px; width: 100%; max-width: 480px; padding: 35px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4); position: relative; }
+.booking-modal-close { position: absolute; top: 24px; right: 24px; background: #f1f5f9; border: none; border-radius: 50%; width: 32px; height: 32px; display: grid; place-items: center; cursor: pointer; color: #333; transition: background 0.2s; }
 .booking-modal-close:hover { background: #e2e8f0; }
-
-.booking-kicker {
-  color: #166534;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  display: block;
-  margin-bottom: 8px;
-}
-
-.booking-title {
-  font-size: 24px;
-  font-weight: 800;
-  color: #111;
-  margin: 0 0 6px 0;
-  line-height: 1.2;
-}
-
-.booking-price {
-  font-size: 14px;
-  color: #666;
-  margin-bottom: 25px;
-}
-
-.booking-form .form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
-.booking-form .input-group {
-  margin-bottom: 16px;
-  display: flex;
-  flex-direction: column;
-}
-
-.booking-form .input-group label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 700;
-  color: #333;
-  margin-bottom: 8px;
-}
-
+.booking-kicker { color: #166534; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 8px; }
+.booking-title { font-size: 24px; font-weight: 800; color: #111; margin: 0 0 6px 0; line-height: 1.2; }
+.booking-price { font-size: 14px; color: #666; margin-bottom: 25px; }
+.booking-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.booking-form .input-group { margin-bottom: 16px; display: flex; flex-direction: column; }
+.booking-form .input-group label { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #333; margin-bottom: 8px; }
 .booking-form .input-group label svg { color: #166534; }
-
-.booking-form .input-group input {
-  width: 100%;
-  padding: 12px 14px;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  font-size: 14px;
-  color: #111;
-  outline: none;
-  transition: border-color 0.2s;
-}
-
+.booking-form .input-group input { width: 100%; padding: 12px 14px; border: 1px solid #e2e8f0; border-radius: 10px; font-size: 14px; color: #111; outline: none; transition: border-color 0.2s; }
 .booking-form .input-group input:focus { border-color: #166534; }
-
-.booking-form .input-group input.disabled-input {
-  background: #f8fafc;
-  color: #94a3b8;
-  cursor: not-allowed;
-}
-
-.booking-total-box {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #f8fafc;
-  padding: 16px;
-  border-radius: 12px;
-  margin: 10px 0 20px 0;
-}
-
+.booking-form .input-group input.disabled-input { background: #f8fafc; color: #94a3b8; cursor: not-allowed; }
+.booking-total-box { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 16px; border-radius: 12px; margin: 10px 0 20px 0; }
 .booking-total-box span { font-size: 14px; font-weight: 600; color: #475569; }
 .booking-total-box strong { font-size: 20px; font-weight: 800; color: #111; }
-
-.booking-submit-btn {
-  width: 100%;
-  padding: 16px;
-  background: #166534;
-  color: #fff;
-  border: none;
-  border-radius: 12px;
-  font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
+.booking-submit-btn { width: 100%; padding: 16px; background: #166534; color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; transition: background 0.2s; }
 .booking-submit-btn:hover { background: #14532d; }
 .booking-submit-btn:disabled { background: #94a3b8; cursor: not-allowed; }
 
