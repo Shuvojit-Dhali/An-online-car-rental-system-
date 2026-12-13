@@ -4,7 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faCarSide, faMapMarkerAlt, faCalendarAlt, faSearch, faHeart,
   faChevronDown, faSignOutAlt, faSliders, faArrowRight, faCheckCircle,
-  faBars, faTimes, faShieldAlt, faDashboard, faCar, faMoneyBillWave
+  faBars, faTimes, faShieldAlt, faDashboard, faCar, faMoneyBillWave, faUser
 } from '@fortawesome/free-solid-svg-icons';
 import './Home.css';
 import { API_URL } from './api';
@@ -121,6 +121,14 @@ export default function Home() {
             {showProfile && (
               <div className="do-profile-menu">
                 <div className="do-profile-menu-user"><strong>{user.name}</strong><span>{user.email}</span></div>
+                
+                {/* NEW PROFILE LINK */}
+                <Link to="/profile" style={{ textDecoration: 'none' }}>
+                  <button type="button" style={{ color: '#333' }}>
+                    <FontAwesomeIcon icon={faUser} /> My Profile
+                  </button>
+                </Link>
+                
                 {user.role === 'owner' && (
                    <Link to="/owner-dashboard" style={{ textDecoration: 'none' }}>
                      <button type="button" style={{ color: 'var(--do-purple)' }}><FontAwesomeIcon icon={faDashboard} /> Owner Dashboard</button>

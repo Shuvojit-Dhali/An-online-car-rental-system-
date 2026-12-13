@@ -89,6 +89,7 @@ const UserSchema = new mongoose.Schema({
   name: { type: String, required: true },
   email: { type: String, required: true, unique: true, lowercase: true, trim: true },
   password: { type: String, required: true },
+  phone: { type: String, default: '' }, // NEW
   role: { type: String, enum: ['renter', 'owner'], default: 'renter' }
 });
 const User = mongoose.model('User', UserSchema);
@@ -143,7 +144,30 @@ app.post('/api/login', async (req, res) => {
     const isMatch = await bcrypt.compare(req.body.password, user.password);
     if (!isMatch) return res.status(400).json({ message: 'Invalid credentials!' });
 
-    res.json({ message: 'Login successful!', user: { name: user.name, email: user.email, role: user.role } });
+    res.json({ message: 'Login successful!', user: { name: user.name, email: user.email, role: user.role, phone: user.phone } });
+  } catch (error) {
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// NEW: Update Profile Route
+app.put('/api/profile', async (req, res) => {
+  try {
+    const { email, name, phone, newPassword } = req.body;
+    const user = await User.findOne({ email });
+    if (!user) return res.status(404).json({ message: 'User not found.' });
+
+    user.name = name;
+    user.phone = phone;
+
+    // If user wants to change password
+    if (newPassword && newPassword.trim() !== '') {
+      const salt = await bcrypt.genSalt(10);
+      user.password = await bcrypt.hash(newPassword, salt);
+    }
+
+    await user.save();
+    res.status(200).json({ message: 'Profile updated successfully!', user: { name: user.name, email: user.email, role: user.role, phone: user.phone } });
   } catch (error) {
     res.status(500).json({ message: 'Server error' });
   }
@@ -181,7 +205,6 @@ app.get('/api/cars/:ownerEmail', async (req, res) => {
   }
 });
 
-// NEW: DELETE A CAR
 app.delete('/api/cars/:id', async (req, res) => {
   try {
     const car = await Car.findByIdAndDelete(req.params.id);
