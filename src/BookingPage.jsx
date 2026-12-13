@@ -89,15 +89,26 @@ export default function BookingPage() {
 
   return (
     <>
-      <div className="driveon-home" style={{ filter: 'blur(3px)', pointerEvents: 'none', height: '100vh', overflow: 'hidden' }}>
+      {/* BACKGROUND WEBSITE (Visible & Blurred) */}
+      <div className="driveon-home" style={{ filter: 'blur(4px)', pointerEvents: 'none', height: '100vh', overflow: 'hidden' }}>
         <header className="do-header">
-          <div className="do-brand"><span className="do-brand-icon"><FontAwesomeIcon icon={faCarSide} /><span className="do-brand-accent"></span></span><span>Drive<span>On</span></span></div>
+          <div className="do-brand">
+            <span className="do-brand-icon"><FontAwesomeIcon icon={faCarSide} /></span>
+            <span>Drive<span>On</span></span>
+          </div>
         </header>
         <div style={{ padding: '50px 10%' }}>
-           <div className="do-hero-content"><div className="do-eyebrow"><span></span> YOUR JOURNEY, YOUR WAY</div><h1>Find the right car.<br /><span>Enjoy the journey.</span></h1></div>
+           <div className="do-hero-content">
+              <div className="do-eyebrow"><span></span> YOUR JOURNEY, YOUR WAY</div>
+              <h1>Find the right car.<br /><span>Enjoy the journey.</span></h1>
+           </div>
+           <div className="do-car-grid" style={{ marginTop: '40px' }}>
+             {[1,2,3].map(i => <div key={i} style={{ height: '300px', background: '#fff', borderRadius: '12px', boxShadow: '0 4px 20px rgba(0,0,0,0.05)' }}></div>)}
+           </div>
         </div>
       </div>
 
+      {/* MODAL OVERLAY */}
       <div className="booking-modal-overlay">
         <div className="booking-modal-content">
           
@@ -108,7 +119,9 @@ export default function BookingPage() {
           <p className="booking-price">৳{Number(car?.price).toLocaleString('en-BD')} per day</p>
 
           {message && (
-            <div style={{ padding: '10px', borderRadius: '8px', marginBottom: '15px', fontSize: '12px', fontWeight: '600', background: messageType === 'success' ? '#e8f5e9' : '#ffebee', color: messageType === 'success' ? '#2e7d32' : '#c62828' }}>{message}</div>
+            <div style={{ padding: '10px', borderRadius: '8px', marginBottom: '15px', fontSize: '12px', fontWeight: '600', background: messageType === 'success' ? '#e8f5e9' : '#ffebee', color: messageType === 'success' ? '#2e7d32' : '#c62828' }}>
+              {message}
+            </div>
           )}
 
           {messageType !== 'success' ? (
@@ -144,7 +157,10 @@ export default function BookingPage() {
                 </div>
               </div>
 
-              <div className="booking-total-box"><span>Estimated total</span><strong>৳{calculateTotal().toLocaleString('en-BD')}</strong></div>
+              <div className="booking-total-box">
+                <span>Estimated total</span>
+                <strong>৳{calculateTotal().toLocaleString('en-BD')}</strong>
+              </div>
 
               <button type="submit" className="booking-submit-btn" disabled={submitting}>{submitting ? 'Sending...' : 'Confirm booking request'}</button>
             </form>
