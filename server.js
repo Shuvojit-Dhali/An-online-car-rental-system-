@@ -10,28 +10,36 @@ import bcrypt from 'bcryptjs';
 
 dotenv.config();
 const app = express();
-app.use(cors());
+
+// CORS Setup for Production and Local Development
+const allowedOrigins = ['http://localhost:5173', process.env.FRONTEND_URL];
+app.use(cors({
+  origin: function (origin, callback) {
+    if (!origin || allowedOrigins.indexOf(origin) !== -1) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+  credentials: true
+}));
+
 app.use(express.json());
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-// Multer Setup
 const storage = multer.diskStorage({
   destination: (req, file, cb) => cb(null, path.join(__dirname, 'uploads')),
   filename: (req, file, cb) => cb(null, Date.now() + path.extname(file.originalname))
 });
 const upload = multer({ storage });
 
-// Database Connection
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log('MongoDB Connected Successfully!'))
   .catch((error) => console.error('MongoDB Connection Error:', error));
 
-// ==========================================
-// BREVO EMAIL HELPER
-// ==========================================
 async function sendEmail(to, subject, html) {
   const BREVO_API_KEY = process.env.BREVO_API_KEY;
   const SENDER_EMAIL = process.env.EMAIL_USER; 
@@ -61,7 +69,7 @@ function emailLayout(title, message, details = '') {
   return `
     <div style="background:#f4f3f8;padding:35px 12px;font-family:Arial,sans-serif;">
       <div style="max-width:600px;margin:auto;background:#ffffff;border-radius:14px;overflow:hidden;">
-        <div style="background:#3b49df;padding:25px;text-align:center;">
+        <div style="background:#5149c9;padding:25px;text-align:center;">
           <h1 style="color:#ffffff;margin:0;font-size:28px;">DriveOn</h1>
           <p style="color:#e8e6ff;margin:8px 0 0;">Your journey starts here</p>
         </div>
@@ -70,16 +78,13 @@ function emailLayout(title, message, details = '') {
           <p style="font-size:15px;line-height:1.7;">${message}</p>
           ${details}
           <p style="margin-top:30px;font-size:14px;color:#777;">Thank you for choosing DriveOn.</p>
-          <p style="font-weight:bold;color:#3b49df;">The DriveOn Team</p>
+          <p style="font-weight:bold;color:#5149c9;">The DriveOn Team</p>
         </div>
       </div>
     </div>
   `;
 }
 
-// ==========================================
-// SCHEMAS
-// ==========================================
 const UserSchema = new mongoose.Schema({
   name: { type: String, required: true },
   email: { type: String, required: true, unique: true, lowercase: true, trim: true },
@@ -114,9 +119,6 @@ const BookingSchema = new mongoose.Schema({
 });
 const Booking = mongoose.model('Booking', BookingSchema);
 
-// --- ROUTES ---
-
-// 1. Signup
 app.post('/api/signup', async (req, res) => {
   try {
     const { name, email, password, role } = req.body;
@@ -125,30 +127,21 @@ app.post('/api/signup', async (req, res) => {
 
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
-
     const newUser = new User({ name, email, password: hashedPassword, role });
     await newUser.save();
-
-    const html = emailLayout(
-      `Welcome to DriveOn, ${newUser.name}!`,
-      `Your ${role} account has been created successfully. You can now log in and start using DriveOn.`
-    );
-    await sendEmail(newUser.email, 'Welcome to DriveOn!', html);
-
     res.status(201).json({ message: 'Account created successfully!' });
   } catch (error) {
     res.status(500).json({ message: 'Server error' });
   }
 });
 
-// 2. Login
 app.post('/api/login', async (req, res) => {
   try {
     const user = await User.findOne({ email: req.body.email });
-    if (!user) return res.status(400).json({ message: 'Invalid email or password!' });
+    if (!user) return res.status(400).json({ message: 'User not found!' });
 
     const isMatch = await bcrypt.compare(req.body.password, user.password);
-    if (!isMatch) return res.status(400).json({ message: 'Invalid email or password!' });
+    if (!isMatch) return res.status(400).json({ message: 'Invalid credentials!' });
 
     res.json({ message: 'Login successful!', user: { name: user.name, email: user.email, role: user.role } });
   } catch (error) {
@@ -156,7 +149,6 @@ app.post('/api/login', async (req, res) => {
   }
 });
 
-// 3. Add Car
 app.post('/api/cars', upload.single('image'), async (req, res) => {
   try {
     const { ownerEmail, carName, price, contact, location } = req.body;
@@ -171,7 +163,6 @@ app.post('/api/cars', upload.single('image'), async (req, res) => {
   }
 });
 
-// 4. Get All Cars
 app.get('/api/all-cars', async (req, res) => {
   try {
     const cars = await Car.find().sort({ _id: -1 });
@@ -181,7 +172,6 @@ app.get('/api/all-cars', async (req, res) => {
   }
 });
 
-// 5. Get Owner Cars
 app.get('/api/cars/:ownerEmail', async (req, res) => {
   try {
     const cars = await Car.find({ ownerEmail: req.params.ownerEmail.toLowerCase() });
@@ -191,7 +181,6 @@ app.get('/api/cars/:ownerEmail', async (req, res) => {
   }
 });
 
-// 6. Create Booking
 app.post('/api/bookings', async (req, res) => {
   try {
     const { carId, renterEmail, renterPhone, licenseNumber, pickUpDate, returnDate } = req.body;
@@ -208,16 +197,12 @@ app.post('/api/bookings', async (req, res) => {
 
     const overlappingBooking = await Booking.findOne({
       carId,
-      status: 'Confirmed',
-      $or: [
-        { pickUpDate: { $lte: returnDate }, returnDate: { $gte: pickUpDate } }
-      ]
+      status: { $in: ['Pending', 'Confirmed'] },
+      $or: [{ pickUpDate: { $lte: returnDate }, returnDate: { $gte: pickUpDate } }]
     });
 
     if (overlappingBooking) {
-      return res.status(400).json({ 
-        message: 'This car is already booked and confirmed for the selected dates. Please choose different dates.' 
-      });
+      return res.status(400).json({ message: 'This car is already booked or requested for the selected dates. Please choose different dates.' });
     }
 
     const start = new Date(pickUpDate);
@@ -234,13 +219,15 @@ app.post('/api/bookings', async (req, res) => {
     const details = `
       <div style="background:#f5f4fa;padding:18px;border-radius:10px;margin-top:20px;">
         <p><strong>Car:</strong> ${car.carName}</p>
+        <p><strong>Pickup Location:</strong> ${car.location}</p>
         <p><strong>Renter:</strong> ${renter.name} (${renterPhone})</p>
         <p><strong>Dates:</strong> ${pickUpDate} to ${returnDate}</p>
         <p><strong>Total:</strong> ৳${totalPrice}</p>
       </div>
     `;
+    
     await sendEmail(car.ownerEmail, 'New Booking Request - DriveOn', emailLayout('You have a new booking request', `${renter.name} wants to book your car.`, details));
-    await sendEmail(renter.email, 'Booking Request Sent - DriveOn', emailLayout('Booking request received', `Your request for ${car.carName} has been submitted. The owner will review it soon.`, details));
+    await sendEmail(renter.email, 'You have booked a car! - DriveOn', emailLayout('Booking Request Submitted', `You have booked ${car.carName}. The owner will review it soon.`, details));
 
     res.status(201).json({ message: 'Booking request sent successfully!' });
   } catch (error) {
@@ -248,7 +235,6 @@ app.post('/api/bookings', async (req, res) => {
   }
 });
 
-// 7. Get Owner Bookings
 app.get('/api/bookings/owner/:email', async (req, res) => {
   try {
     const bookings = await Booking.find({ ownerEmail: req.params.email }).sort({ _id: -1 });
@@ -258,7 +244,15 @@ app.get('/api/bookings/owner/:email', async (req, res) => {
   }
 });
 
-// 8. Confirm Booking
+app.get('/api/bookings/renter/:email', async (req, res) => {
+  try {
+    const bookings = await Booking.find({ renterEmail: req.params.email }).sort({ _id: -1 });
+    res.status(200).json(bookings);
+  } catch (error) {
+    res.status(500).json({ message: 'Could not load bookings.' });
+  }
+});
+
 app.patch('/api/bookings/:id/confirm', async (req, res) => {
   try {
     const booking = await Booking.findById(req.params.id);
@@ -268,9 +262,7 @@ app.patch('/api/bookings/:id/confirm', async (req, res) => {
       carId: booking.carId,
       status: 'Confirmed',
       _id: { $ne: booking._id },
-      $or: [
-        { pickUpDate: { $lte: booking.returnDate }, returnDate: { $gte: booking.pickUpDate } }
-      ]
+      $or: [{ pickUpDate: { $lte: booking.returnDate }, returnDate: { $gte: booking.pickUpDate } }]
     });
 
     if (overlappingBooking) {
@@ -288,7 +280,8 @@ app.patch('/api/bookings/:id/confirm', async (req, res) => {
       </div>
     `;
     
-    await sendEmail(booking.renterEmail, 'Your Booking is Confirmed! - DriveOn', emailLayout('Booking Confirmed!', `Great news! The owner has confirmed your booking for ${booking.carName}.`, details));
+    await sendEmail(booking.renterEmail, 'Your Booking is Confirmed! - DriveOn', emailLayout('You have booked a car!', `Great news! Your booking for ${booking.carName} is confirmed.`, details));
+    await sendEmail(booking.ownerEmail, 'Booking Confirmed by You - DriveOn', emailLayout('Someone confirmed a booking', `You have confirmed the booking for ${booking.carName} by ${booking.renterName}.`, details));
 
     res.status(200).json({ message: 'Booking confirmed successfully!' });
   } catch (error) {
@@ -296,7 +289,6 @@ app.patch('/api/bookings/:id/confirm', async (req, res) => {
   }
 });
 
-// 9. Reject Booking
 app.patch('/api/bookings/:id/reject', async (req, res) => {
   try {
     const booking = await Booking.findById(req.params.id);
@@ -310,16 +302,6 @@ app.patch('/api/bookings/:id/reject', async (req, res) => {
     res.status(200).json({ message: 'Booking rejected.' });
   } catch (error) {
     res.status(500).json({ message: 'Server error' });
-  }
-});
-
-// 10. Get Renter Bookings (NEW)
-app.get('/api/bookings/renter/:email', async (req, res) => {
-  try {
-    const bookings = await Booking.find({ renterEmail: req.params.email }).sort({ _id: -1 });
-    res.status(200).json(bookings);
-  } catch (error) {
-    res.status(500).json({ message: 'Could not load bookings.' });
   }
 });
 

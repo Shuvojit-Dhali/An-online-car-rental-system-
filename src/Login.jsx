@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEnvelope, faLock, faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { auth } from './firebase';
+import { API_URL } from './api';
 
 export default function Login() {
   const navigate = useNavigate();
@@ -17,7 +20,9 @@ export default function Login() {
     setLoading(true);
 
     try {
-      const response = await fetch('/api/login', {
+      await signInWithEmailAndPassword(auth, email.trim().toLowerCase(), password);
+      
+      const response = await fetch(`${API_URL}/api/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email.trim().toLowerCase(), password })
@@ -26,14 +31,18 @@ export default function Login() {
       const data = await response.json();
 
       if (!response.ok) {
-        setErrorMsg(data.message || 'Invalid email or password.');
+        setErrorMsg(data.message || 'Invalid email or password in database.');
         return;
       }
 
       localStorage.setItem('user', JSON.stringify(data.user));
       navigate('/home');
     } catch (error) {
-      setErrorMsg('Unable to connect to DriveOn. Please try again.');
+      if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+        setErrorMsg('Invalid email or password.');
+      } else {
+        setErrorMsg(error.message || 'Unable to connect to DriveOn.');
+      }
     } finally {
       setLoading(false);
     }
@@ -41,14 +50,11 @@ export default function Login() {
 
   return (
     <div className="auth-page">
-      {/* Soft Ambient Glows */}
       <div className="glass-orb orb-1"></div>
       <div className="glass-orb orb-2"></div>
 
       <div className="auth-glass-card">
-        {/* Left Side - Form */}
         <div className="auth-form-panel">
-          
           <div className="auth-card-nav">
             <Link to="/" className="auth-logo-inside">DriveOn</Link>
             <Link to="/" className="auth-back-link-inside">← Back to Home</Link>
@@ -65,13 +71,7 @@ export default function Login() {
                 <label>Email address</label>
                 <div className="input-wrapper glass-input">
                   <FontAwesomeIcon icon={faEnvelope} className="input-icon" />
-                  <input
-                    type="email"
-                    placeholder="Enter your email address"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                  />
+                  <input type="email" placeholder="Enter your email address" value={email} onChange={(e) => setEmail(e.target.value)} required />
                 </div>
               </div>
 
@@ -79,18 +79,8 @@ export default function Login() {
                 <label>Password</label>
                 <div className="input-wrapper glass-input">
                   <FontAwesomeIcon icon={faLock} className="input-icon" />
-                  <input
-                    type={showPassword ? 'text' : 'password'}
-                    placeholder="Enter your password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                  />
-                  <FontAwesomeIcon
-                    icon={showPassword ? faEyeSlash : faEye}
-                    className="eye-icon"
-                    onClick={() => setShowPassword(!showPassword)}
-                  />
+                  <input type={showPassword ? 'text' : 'password'} placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+                  <FontAwesomeIcon icon={showPassword ? faEyeSlash : faEye} className="eye-icon" onClick={() => setShowPassword(!showPassword)} />
                 </div>
               </div>
 
@@ -105,12 +95,8 @@ export default function Login() {
           </div>
         </div>
 
-        {/* Right Side - Illustration */}
         <div className="auth-image-panel">
-          <img 
-            src="https://img.freepik.com/free-vector/mobile-login-concept-illustration_114360-83.jpg?w=800" 
-            alt="Login Illustration" 
-          />
+          <img src="https://img.freepik.com/free-vector/mobile-login-concept-illustration_114360-83.jpg?w=800" alt="Login Illustration" />
         </div>
       </div>
     </div>

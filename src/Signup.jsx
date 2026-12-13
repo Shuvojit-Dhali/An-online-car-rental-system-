@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faUser, faEnvelope, faLock, faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
+import { createUserWithEmailAndPassword, sendEmailVerification, deleteUser } from "firebase/auth";
+import { auth } from './firebase';
+import { API_URL } from './api';
 
 export default function Signup() {
   const navigate = useNavigate();
@@ -25,9 +28,18 @@ export default function Signup() {
     }
 
     setLoading(true);
+    let firebaseUser = null;
 
     try {
-      const response = await fetch('/api/signup', {
+      // 1. Create user in Firebase FIRST
+      const userCredential = await createUserWithEmailAndPassword(auth, email.trim().toLowerCase(), password);
+      firebaseUser = userCredential.user;
+      
+      // 2. Send Verification Email
+      await sendEmailVerification(firebaseUser);
+      
+      // 3. Save to MongoDB via backend
+      const response = await fetch(`${API_URL}/api/signup`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email: email.trim().toLowerCase(), password, role })
@@ -36,13 +48,19 @@ export default function Signup() {
       const data = await response.json();
 
       if (response.ok) {
-        alert('Account created successfully! Please login.');
+        alert('Account created! Please check your email to verify your account, then login.');
         navigate('/login');
       } else {
-        setErrorMsg(data.message || 'Something went wrong');
+        // If MongoDB fails (e.g., email exists in Mongo but not Firebase), delete the Firebase user to prevent ghost accounts
+        if (firebaseUser) await deleteUser(firebaseUser);
+        setErrorMsg(data.message || 'Something went wrong saving to database.');
       }
     } catch (error) {
-      setErrorMsg('Failed to connect to server.');
+      if (error.code === 'auth/email-already-in-use') {
+        setErrorMsg('This email is already registered in Firebase.');
+      } else {
+        setErrorMsg(error.message || 'Failed to create account.');
+      }
     } finally {
       setLoading(false);
     }
@@ -50,14 +68,11 @@ export default function Signup() {
 
   return (
     <div className="auth-page">
-      {/* Soft Ambient Glows */}
       <div className="glass-orb orb-1"></div>
       <div className="glass-orb orb-2"></div>
 
       <div className="auth-glass-card">
-        {/* Left Side - Form */}
         <div className="auth-form-panel">
-          
           <div className="auth-card-nav">
             <Link to="/" className="auth-logo-inside">DriveOn</Link>
             <Link to="/" className="auth-back-link-inside">← Back to Home</Link>
@@ -68,20 +83,8 @@ export default function Signup() {
             <p>Join DriveOn today.</p>
 
             <div className="role-switcher glass-role-switcher">
-              <button 
-                type="button"
-                className={role === 'renter' ? 'active' : ''} 
-                onClick={() => setRole('renter')}
-              >
-                I want to Rent
-              </button>
-              <button 
-                type="button"
-                className={role === 'owner' ? 'active' : ''} 
-                onClick={() => setRole('owner')}
-              >
-                I am an Owner
-              </button>
+              <button type="button" className={role === 'renter' ? 'active' : ''} onClick={() => setRole('renter')}>I want to Rent</button>
+              <button type="button" className={role === 'owner' ? 'active' : ''} onClick={() => setRole('owner')}>I am an Owner</button>
             </div>
             
             <form onSubmit={handleSignup}>
@@ -91,13 +94,7 @@ export default function Signup() {
                 <label>Full Name</label>
                 <div className="input-wrapper glass-input">
                   <FontAwesomeIcon icon={faUser} className="input-icon" />
-                  <input 
-                    type="text" 
-                    placeholder="Enter your full name" 
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    required 
-                  />
+                  <input type="text" placeholder="Enter your full name" value={name} onChange={(e) => setName(e.target.value)} required />
                 </div>
               </div>
 
@@ -105,13 +102,7 @@ export default function Signup() {
                 <label>Email address</label>
                 <div className="input-wrapper glass-input">
                   <FontAwesomeIcon icon={faEnvelope} className="input-icon" />
-                  <input 
-                    type="email" 
-                    placeholder="Enter your email" 
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required 
-                  />
+                  <input type="email" placeholder="Enter your email" value={email} onChange={(e) => setEmail(e.target.value)} required />
                 </div>
               </div>
               
@@ -119,18 +110,8 @@ export default function Signup() {
                 <label>Password</label>
                 <div className="input-wrapper glass-input">
                   <FontAwesomeIcon icon={faLock} className="input-icon" />
-                  <input 
-                    type={showPassword ? "text" : "password"} 
-                    placeholder="Create a password" 
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required 
-                  />
-                  <FontAwesomeIcon 
-                    icon={showPassword ? faEyeSlash : faEye} 
-                    className="eye-icon" 
-                    onClick={() => setShowPassword(!showPassword)} 
-                  />
+                  <input type={showPassword ? "text" : "password"} placeholder="Create a password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+                  <FontAwesomeIcon icon={showPassword ? faEyeSlash : faEye} className="eye-icon" onClick={() => setShowPassword(!showPassword)} />
                 </div>
               </div>
               
@@ -138,18 +119,8 @@ export default function Signup() {
                 <label>Confirm Password</label>
                 <div className="input-wrapper glass-input">
                   <FontAwesomeIcon icon={faLock} className="input-icon" />
-                  <input 
-                    type={showConfirmPassword ? "text" : "password"} 
-                    placeholder="Confirm your password" 
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    required 
-                  />
-                  <FontAwesomeIcon 
-                    icon={showConfirmPassword ? faEyeSlash : faEye} 
-                    className="eye-icon" 
-                    onClick={() => setShowConfirmPassword(!showConfirmPassword)} 
-                  />
+                  <input type={showConfirmPassword ? "text" : "password"} placeholder="Confirm your password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required />
+                  <FontAwesomeIcon icon={showConfirmPassword ? faEyeSlash : faEye} className="eye-icon" onClick={() => setShowConfirmPassword(!showConfirmPassword)} />
                 </div>
               </div>
               
@@ -164,12 +135,8 @@ export default function Signup() {
           </div>
         </div>
 
-        {/* Right Side - Illustration */}
         <div className="auth-image-panel">
-          <img 
-            src="https://img.freepik.com/free-vector/sign-up-concept-illustration_114360-7865.jpg?w=800" 
-            alt="Signup Illustration" 
-          />
+          <img src="https://img.freepik.com/free-vector/sign-up-concept-illustration_114360-7865.jpg?w=800" alt="Signup Illustration" />
         </div>
       </div>
     </div>
