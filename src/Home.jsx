@@ -101,7 +101,7 @@ export default function Home() {
     <div className="driveon-home">
       <header className="do-header">
         <Link to="/home" className="do-brand">
-          <span className="do-brand-icon"><FontAwesomeIcon icon={faCarSide} /><span className="do-brand-accent"></span></span>
+          <span className="do-brand-icon"><FontAwesomeIcon icon={faCarSide} /></span>
           <span>Drive<span>On</span></span>
         </Link>
         <nav className={`do-nav ${mobileMenu ? 'do-nav-open' : ''}`}>
@@ -121,14 +121,9 @@ export default function Home() {
             {showProfile && (
               <div className="do-profile-menu">
                 <div className="do-profile-menu-user"><strong>{user.name}</strong><span>{user.email}</span></div>
-                
-                {/* NEW PROFILE LINK */}
                 <Link to="/profile" style={{ textDecoration: 'none' }}>
-                  <button type="button" style={{ color: '#333' }}>
-                    <FontAwesomeIcon icon={faUser} /> My Profile
-                  </button>
+                  <button type="button" style={{ color: '#333' }}><FontAwesomeIcon icon={faUser} /> My Profile</button>
                 </Link>
-                
                 {user.role === 'owner' && (
                    <Link to="/owner-dashboard" style={{ textDecoration: 'none' }}>
                      <button type="button" style={{ color: 'var(--do-purple)' }}><FontAwesomeIcon icon={faDashboard} /> Owner Dashboard</button>
@@ -154,7 +149,6 @@ export default function Home() {
             </div>
           </div>
           <div className="do-hero-art">
-            <div className="do-hero-orbit"></div>
             <div className="do-hero-image"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1100&q=85" alt="Premium car" /></div>
             <div className="do-hero-floating-card">
               <span className="do-floating-icon"><FontAwesomeIcon icon={faCarSide} /></span>
@@ -211,7 +205,6 @@ export default function Home() {
                     <div className="do-car-content">
                       <div className="do-car-title-row"><h3>{car.carName}</h3></div>
                       <p className="do-car-location"><FontAwesomeIcon icon={faMapMarkerAlt} /> {car.location}</p>
-                      <div className="do-car-divider"></div>
                       <div className="do-car-bottom">
                         <div className="do-car-price"><strong>৳{Number(car.price).toLocaleString('en-BD')}</strong><span>/ day</span></div>
                         {isOwnCar ? <span style={{ fontSize: '13px', color: '#888', fontWeight: '600' }}>Your car</span> : <Link to={`/book/${car._id}`} className="do-book-button">Book now <FontAwesomeIcon icon={faArrowRight} /></Link>}
@@ -229,46 +222,82 @@ export default function Home() {
           )}
         </section>
 
+        {/* FAVORITES SECTION - FIXED */}
         <section className="do-favorites-section" id="favorites">
-          <div className="do-section-heading"><div><span className="do-section-kicker">YOUR SHORTLIST</span><h2>Your favorite cars</h2></div><span className="do-favorite-count"><FontAwesomeIcon icon={faHeart} /> {favorites.length} saved</span></div>
+          <div className="do-section-heading">
+            <div>
+              <span className="do-section-kicker">YOUR SHORTLIST</span>
+              <h2>Your favorite cars</h2>
+            </div>
+            <span className="do-favorite-count"><FontAwesomeIcon icon={faHeart} /> {favorites.length} saved</span>
+          </div>
           {favoriteCars.length > 0 ? (
             <div className="do-favorite-list">
               {favoriteCars.map(car => (
-                <div className="do-favorite-item" key={car._id}><img src={car.image} alt={car.carName} /><div><strong>{car.carName}</strong><small>{car.location}</small></div><Link to={`/book/${car._id}`}>View</Link></div>
+                <div className="do-favorite-item" key={car._id}>
+                  <img src={car.image} alt={car.carName} />
+                  <div>
+                    <strong>{car.carName}</strong>
+                    <small>{car.location}</small>
+                  </div>
+                  <Link to={`/book/${car._id}`}>View</Link>
+                </div>
               ))}
             </div>
           ) : (
-            <div className="do-favorites-empty"><FontAwesomeIcon icon={faHeart} /><span>Your saved cars will appear here.</span></div>
+            <div className="do-favorites-empty">
+              <FontAwesomeIcon icon={faHeart} />
+              <span>Your saved cars will appear here.</span>
+            </div>
           )}
         </section>
 
-        <section className="do-favorites-section" id="my-bookings" style={{ marginBottom: '100px' }}>
-          <div className="do-section-heading"><div><span className="do-section-kicker">YOUR ACCOUNT</span><h2>My bookings</h2></div></div>
+        {/* MY BOOKINGS SECTION */}
+        <section className="do-favorites-section" id="my-bookings" style={{ marginBottom: '80px' }}>
+          <div className="do-section-heading">
+            <div>
+              <span className="do-section-kicker">YOUR ACCOUNT</span>
+              <h2>My bookings</h2>
+            </div>
+          </div>
           {loadingBookings ? (
             <div className="do-state-card">Loading your bookings...</div>
           ) : myBookings.length > 0 ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
               {myBookings.map(booking => (
-                <div key={booking._id} style={{ background: '#fff', border: '1px solid #efedf3', borderRadius: '16px', padding: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '20px' }}>
+                <div key={booking._id} style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '20px' }}>
                   <div>
-                    <h3 style={{ margin: '0 0 6px 0', fontSize: '18px', color: 'var(--do-text)' }}>{booking.carName}</h3>
-                    <p style={{ margin: 0, fontSize: '13px', color: 'var(--do-muted)' }}><FontAwesomeIcon icon={faCalendarAlt} /> {formatDate(booking.pickUpDate)} to {formatDate(booking.returnDate)}</p>
+                    <h3 style={{ margin: '0 0 6px 0', fontSize: '18px', color: 'var(--do-text)', fontWeight: '700' }}>{booking.carName}</h3>
+                    <p style={{ margin: 0, fontSize: '14px', color: 'var(--do-muted)' }}>
+                      <FontAwesomeIcon icon={faCalendarAlt} /> {formatDate(booking.pickUpDate)} to {formatDate(booking.returnDate)}
+                    </p>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-                    <strong style={{ fontSize: '18px', color: 'var(--do-purple)' }}>৳ {booking.totalPrice}</strong>
-                    <span style={{ padding: '6px 12px', borderRadius: '30px', fontSize: '11px', fontWeight: '800', textTransform: 'uppercase', background: booking.status === 'Confirmed' ? '#dcfce7' : booking.status === 'Rejected' ? '#fee2e2' : '#fef3c7', color: booking.status === 'Confirmed' ? '#166534' : booking.status === 'Rejected' ? '#991b1b' : '#92400e' }}>{booking.status}</span>
+                    <strong style={{ fontSize: '18px', color: 'var(--do-text)' }}>৳ {booking.totalPrice}</strong>
+                    <span style={{ 
+                      padding: '6px 12px', borderRadius: '6px', fontSize: '12px', fontWeight: '600', textTransform: 'uppercase',
+                      background: booking.status === 'Confirmed' ? '#dcfce7' : booking.status === 'Rejected' ? '#fee2e2' : '#fef3c7',
+                      color: booking.status === 'Confirmed' ? '#166534' : booking.status === 'Rejected' ? '#991b1b' : '#92400e'
+                    }}>
+                      {booking.status}
+                    </span>
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="do-state-card" style={{ textAlign: 'left', padding: '30px', borderStyle: 'solid', borderColor: '#efedf3', background: '#fafafa', color: '#888' }}>You have no bookings yet. Choose a car to get started.</div>
+            <div style={{ textAlign: 'center', padding: '40px 20px', background: '#f8fafc', borderRadius: '12px', border: '1px solid #e2e8f0', color: '#64748b' }}>
+              You have no bookings yet. Choose a car to get started.
+            </div>
           )}
         </section>
       </main>
 
       <footer className="do-footer">
-        <Link to="/home" className="do-brand"><span className="do-brand-icon"><FontAwesomeIcon icon={faCarSide} /><span className="do-brand-accent"></span></span><span>Drive<span>On</span></span></Link>
+        <Link to="/home" className="do-brand">
+          <span className="do-brand-icon"><FontAwesomeIcon icon={faCarSide} /></span>
+          <span>Drive<span>On</span></span>
+        </Link>
         <p>Find your ride. Enjoy your journey.</p>
         <span>© {new Date().getFullYear()} DriveOn. All rights reserved.</span>
       </footer>
