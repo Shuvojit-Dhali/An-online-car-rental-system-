@@ -20,8 +20,18 @@ export default function Login() {
     setLoading(true);
 
     try {
-      await signInWithEmailAndPassword(auth, email.trim().toLowerCase(), password);
+      // 1. Sign in with Firebase
+      const userCredential = await signInWithEmailAndPassword(auth, email.trim().toLowerCase(), password);
       
+      // 2. Check if the user has verified their email
+      if (!userCredential.user.emailVerified) {
+        setErrorMsg('Please verify your email address. Check your inbox for the verification link.');
+        setLoading(false);
+        // Note: We don't log them out immediately in Firebase so they can click the link and try again
+        return; 
+      }
+
+      // 3. If verified, log them into your MongoDB backend
       const response = await fetch(`${API_URL}/api/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

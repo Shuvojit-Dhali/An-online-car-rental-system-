@@ -46,7 +46,7 @@ export default function Profile() {
         setMessageType('success');
         setNewPassword('');
         localStorage.setItem('user', JSON.stringify(data.user));
-        setUser(data.user); // Update local state
+        setUser(data.user);
       } else {
         setMessage(data.message || 'Failed to update profile.');
         setMessageType('error');
@@ -90,19 +90,19 @@ export default function Profile() {
             </div>
           )}
 
-          <form onSubmit={handleUpdate} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          <form onSubmit={handleUpdate}>
             
-            <div className="input-group">
-              <label style={{ fontSize: '13px', fontWeight: '700', marginBottom: '8px', display: 'block' }}>Email Address (Cannot be changed)</label>
-              <div className="input-with-icon" style={{ background: '#f8fafc', borderRadius: '12px', padding: '14px 16px', display: 'flex', alignItems: 'center', gap: '10px', color: '#94a3b8' }}>
+            <div className="input-group" style={{ marginBottom: '20px' }}>
+              <label style={{ fontSize: '13px', fontWeight: '700', marginBottom: '8px', display: 'block', color: '#444' }}>Email Address (Cannot be changed)</label>
+              <div style={{ background: '#f8fafc', borderRadius: '12px', padding: '14px 16px', display: 'flex', alignItems: 'center', gap: '10px', color: '#94a3b8', border: '1.5px solid #e2e8f0' }}>
                 <FontAwesomeIcon icon={faEnvelope} />
                 <span>{user.email}</span>
               </div>
             </div>
 
-            <div className="form-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '20px' }}>
               <div className="input-group">
-                <label style={{ fontSize: '13px', fontWeight: '700', marginBottom: '8px', display: 'block' }}>Full Name</label>
+                <label style={{ fontSize: '13px', fontWeight: '700', marginBottom: '8px', display: 'block', color: '#444' }}>Full Name</label>
                 <div className="input-with-icon">
                   <FontAwesomeIcon icon={faUser} className="icon" />
                   <input type="text" value={name} onChange={(e) => setName(e.target.value)} required />
@@ -110,7 +110,7 @@ export default function Profile() {
               </div>
 
               <div className="input-group">
-                <label style={{ fontSize: '13px', fontWeight: '700', marginBottom: '8px', display: 'block' }}>Phone Number</label>
+                <label style={{ fontSize: '13px', fontWeight: '700', marginBottom: '8px', display: 'block', color: '#444' }}>Phone Number</label>
                 <div className="input-with-icon">
                   <FontAwesomeIcon icon={faPhone} className="icon" />
                   <input type="tel" placeholder="e.g. 017XXXXXXXX" value={phone} onChange={(e) => setPhone(e.target.value)} />
@@ -118,15 +118,15 @@ export default function Profile() {
               </div>
             </div>
 
-            <div className="input-group">
-              <label style={{ fontSize: '13px', fontWeight: '700', marginBottom: '8px', display: 'block' }}>New Password (Leave blank to keep current)</label>
+            <div className="input-group" style={{ marginBottom: '30px' }}>
+              <label style={{ fontSize: '13px', fontWeight: '700', marginBottom: '8px', display: 'block', color: '#444' }}>New Password (Leave blank to keep current)</label>
               <div className="input-with-icon">
                 <FontAwesomeIcon icon={faLock} className="icon" />
                 <input type="password" placeholder="Enter new password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
               </div>
             </div>
 
-            <button type="submit" className="btn-primary" disabled={loading} style={{ marginTop: '10px', padding: '16px' }}>
+            <button type="submit" className="btn-primary" disabled={loading} style={{ width: '100%', padding: '16px' }}>
               {loading ? 'Updating...' : 'Save Changes'}
             </button>
           </form>
