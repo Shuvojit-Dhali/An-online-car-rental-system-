@@ -1,25 +1,19 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCar, faMoneyBillWave, faPhone, faMapMarkerAlt, faPlus, faImage, faCalendarAlt, faCheckCircle, faTimesCircle, faEnvelope, faClock, faRefresh, faCarSide } from '@fortawesome/free-solid-svg-icons';
+import { faCar, faMoneyBillWave, faPhone, faMapMarkerAlt, faPlus, faImage, faCalendarAlt, faCheckCircle, faTimesCircle, faEnvelope, faClock, faRefresh, faCarSide, faTrash } from '@fortawesome/free-solid-svg-icons';
 import './OwnerDashboard.css';
 import { API_URL } from './api';
 
-// All 64 Districts of Bangladesh - Alphabetically Sorted
 const BD_DISTRICTS = [
   "Bagerhat", "Bandarban", "Barguna", "Barishal", "Bhola", "Bogura", "Brahmanbaria",
   "Chandpur", "Chapainawabganj", "Chattogram", "Chuadanga", "Cox's Bazar", "Cumilla",
-  "Dhaka", "Dinajpur",
-  "Faridpur", "Feni",
-  "Gaibandha", "Gazipur", "Gopalganj",
-  "Habiganj",
-  "Jamalpur", "Jashore", "Jhalokati", "Jhenaidah", "Joypurhat",
+  "Dhaka", "Dinajpur", "Faridpur", "Feni", "Gaibandha", "Gazipur", "Gopalganj",
+  "Habiganj", "Jamalpur", "Jashore", "Jhalokati", "Jhenaidah", "Joypurhat",
   "Khagrachhari", "Khulna", "Kishoreganj", "Kurigram", "Kushtia",
-  "Lakshmipur", "Lalmonirhat",
-  "Madaripur", "Magura", "Manikganj", "Meherpur", "Moulvibazar", "Munshiganj", "Mymensingh",
+  "Lakshmipur", "Lalmonirhat", "Madaripur", "Magura", "Manikganj", "Meherpur", "Moulvibazar", "Munshiganj", "Mymensingh",
   "Naogaon", "Narail", "Narayanganj", "Narsingdi", "Natore", "Netrokona", "Nilphamari", "Noakhali",
-  "Panchagarh", "Patuakhali", "Pirojpur", "Pabna",
-  "Rajbari", "Rajshahi", "Rangamati", "Rangpur",
+  "Panchagarh", "Patuakhali", "Pirojpur", "Pabna", "Rajbari", "Rajshahi", "Rangamati", "Rangpur",
   "Satkhira", "Shariatpur", "Sherpur", "Sirajganj", "Sunamganj", "Sylhet",
   "Tangail", "Thakurgaon"
 ];
@@ -31,11 +25,9 @@ export default function OwnerDashboard() {
   const [carName, setCarName] = useState('');
   const [price, setPrice] = useState('');
   const [contact, setContact] = useState('');
-  
   const [district, setDistrict] = useState('Dhaka');
   const [area, setArea] = useState('');
   const [pickupPoint, setPickupPoint] = useState('');
-
   const [image, setImage] = useState(null);
   const [message, setMessage] = useState('');
   const [messageType, setMessageType] = useState('');
@@ -96,6 +88,26 @@ export default function OwnerDashboard() {
     } catch (error) { setMessage('Could not connect to the server.'); setMessageType('error'); }
   };
 
+  const handleDeleteCar = async (carId) => {
+    const confirmed = window.confirm('Are you sure you want to delete this car? This cannot be undone.');
+    if (!confirmed) return;
+
+    try {
+      const response = await fetch(`${API_URL}/api/cars/${carId}`, { method: 'DELETE' });
+      if (response.ok) {
+        setMessage('Car deleted successfully.');
+        setMessageType('success');
+        fetchMyCars(user.email);
+      } else {
+        setMessage('Failed to delete car.');
+        setMessageType('error');
+      }
+    } catch (error) {
+      setMessage('Could not connect to the server.');
+      setMessageType('error');
+    }
+  };
+
   const handleBookingAction = async (bookingId, action) => {
     const actionName = action === 'confirm' ? 'confirm' : 'reject';
     const confirmed = window.confirm(action === 'confirm' ? 'Confirm this booking?' : 'Reject this booking?');
@@ -116,8 +128,14 @@ export default function OwnerDashboard() {
   const getStatusClass = (status) => status === 'Confirmed' ? 'booking-status confirmed' : status === 'Rejected' ? 'booking-status rejected' : 'booking-status pending';
 
   if (!user) return null;
+  
   const pendingCount = bookings.filter((b) => b.status === 'Pending').length;
   const confirmedCount = bookings.filter((b) => b.status === 'Confirmed').length;
+  
+  // Calculate Total Revenue from Confirmed Bookings
+  const totalRevenue = bookings
+    .filter((b) => b.status === 'Confirmed')
+    .reduce((sum, b) => sum + Number(b.totalPrice), 0);
 
   return (
     <div className="dashboard-page">
@@ -130,10 +148,20 @@ export default function OwnerDashboard() {
         <div className="dashboard-header"><h1>Owner Dashboard</h1><p>Manage your listed cars and booking requests in one place.</p></div>
         {message && <div className={`owner-message ${messageType}`}>{message}</div>}
         
-        <div className="owner-stats">
+        {/* UPDATED STATS SECTION */}
+        <div className="owner-stats" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
           <div className="owner-stat-card"><FontAwesomeIcon icon={faCar} /><div><h3>{myCars.length}</h3><p>Listed Cars</p></div></div>
           <div className="owner-stat-card"><FontAwesomeIcon icon={faClock} /><div><h3>{pendingCount}</h3><p>Pending Requests</p></div></div>
           <div className="owner-stat-card"><FontAwesomeIcon icon={faCheckCircle} /><div><h3>{confirmedCount}</h3><p>Confirmed Bookings</p></div></div>
+          
+          {/* NEW: Revenue Card */}
+          <div className="owner-stat-card" style={{ borderLeft: '4px solid #16a34a' }}>
+            <FontAwesomeIcon icon={faMoneyBillWave} style={{ color: '#16a34a', background: '#dcfce7' }} />
+            <div>
+              <h3 style={{ color: '#16a34a' }}>৳{totalRevenue.toLocaleString('en-BD')}</h3>
+              <p>Total Revenue</p>
+            </div>
+          </div>
         </div>
 
         <section className="owner-section">
@@ -188,8 +216,6 @@ export default function OwnerDashboard() {
                   <label>Contact Number</label>
                   <div className="input-with-icon"><FontAwesomeIcon icon={faPhone} className="icon" /><input type="tel" placeholder="e.g. 017XXXXXXXX" value={contact} onChange={(e) => setContact(e.target.value)} required /></div>
                 </div>
-                
-                {/* ALPHABETIZED DISTRICT DROPDOWN */}
                 <div className="input-group">
                   <label>District</label>
                   <div className="input-with-icon">
@@ -226,7 +252,16 @@ export default function OwnerDashboard() {
           <div className="dashboard-header"><h2>My Listed Cars ({myCars.length})</h2></div>
           <div className="owner-car-grid">
             {myCars.map((car) => (
-              <div className="owner-car-card" key={car._id}>
+              <div className="owner-car-card" key={car._id} style={{ position: 'relative' }}>
+                {/* NEW DELETE BUTTON */}
+                <button 
+                  onClick={() => handleDeleteCar(car._id)}
+                  style={{ position: 'absolute', top: '12px', right: '12px', background: '#ef4444', color: 'white', border: 'none', borderRadius: '50%', width: '32px', height: '32px', display: 'grid', placeItems: 'center', cursor: 'pointer', zIndex: 10, boxShadow: '0 2px 5px rgba(0,0,0,0.2)' }}
+                  title="Delete Car"
+                >
+                  <FontAwesomeIcon icon={faTrash} size="sm" />
+                </button>
+                
                 <img src={car.image} alt={car.carName} />
                 <div className="owner-car-info"><h3>{car.carName}</h3><p><FontAwesomeIcon icon={faMapMarkerAlt} /> {car.location}</p><strong>৳ {car.price} / day</strong></div>
               </div>

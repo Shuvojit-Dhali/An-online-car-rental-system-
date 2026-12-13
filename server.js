@@ -181,6 +181,17 @@ app.get('/api/cars/:ownerEmail', async (req, res) => {
   }
 });
 
+// NEW: DELETE A CAR
+app.delete('/api/cars/:id', async (req, res) => {
+  try {
+    const car = await Car.findByIdAndDelete(req.params.id);
+    if (!car) return res.status(404).json({ message: 'Car not found.' });
+    res.status(200).json({ message: 'Car deleted successfully!' });
+  } catch (error) {
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
 app.post('/api/bookings', async (req, res) => {
   try {
     const { carId, renterEmail, renterPhone, licenseNumber, pickUpDate, returnDate } = req.body;
