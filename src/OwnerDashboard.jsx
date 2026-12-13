@@ -5,15 +5,23 @@ import { faCar, faMoneyBillWave, faPhone, faMapMarkerAlt, faPlus, faImage, faCal
 import './OwnerDashboard.css';
 import { API_URL } from './api';
 
+// All 64 Districts of Bangladesh - Alphabetically Sorted
 const BD_DISTRICTS = [
-  "Dhaka", "Faridpur", "Gazipur", "Gopalganj", "Kishoreganj", "Madaripur", "Manikganj", "Munshiganj", "Narayanganj", "Narsingdi", "Rajbari", "Shariatpur", "Tangail",
-  "Chattogram", "Bandarban", "Brahmanbaria", "Chandpur", "Cumilla", "Cox's Bazar", "Feni", "Khagrachhari", "Lakshmipur", "Noakhali", "Rangamati",
-  "Rajshahi", "Bogura", "Chapainawabganj", "Joypurhat", "Naogaon", "Natore", "Pabna", "Sirajganj",
-  "Khulna", "Bagerhat", "Chuadanga", "Jashore", "Jhenaidah", "Kushtia", "Magura", "Meherpur", "Narail", "Satkhira",
-  "Barishal", "Barguna", "Bhola", "Jhalokati", "Patuakhali", "Pirojpur",
-  "Sylhet", "Habiganj", "Moulvibazar", "Sunamganj",
-  "Rangpur", "Dinajpur", "Gaibandha", "Kurigram", "Lalmonirhat", "Nilphamari", "Panchagarh", "Thakurgaon",
-  "Mymensingh", "Jamalpur", "Netrokona", "Sherpur"
+  "Bagerhat", "Bandarban", "Barguna", "Barishal", "Bhola", "Bogura", "Brahmanbaria",
+  "Chandpur", "Chapainawabganj", "Chattogram", "Chuadanga", "Cox's Bazar", "Cumilla",
+  "Dhaka", "Dinajpur",
+  "Faridpur", "Feni",
+  "Gaibandha", "Gazipur", "Gopalganj",
+  "Habiganj",
+  "Jamalpur", "Jashore", "Jhalokati", "Jhenaidah", "Joypurhat",
+  "Khagrachhari", "Khulna", "Kishoreganj", "Kurigram", "Kushtia",
+  "Lakshmipur", "Lalmonirhat",
+  "Madaripur", "Magura", "Manikganj", "Meherpur", "Moulvibazar", "Munshiganj", "Mymensingh",
+  "Naogaon", "Narail", "Narayanganj", "Narsingdi", "Natore", "Netrokona", "Nilphamari", "Noakhali",
+  "Panchagarh", "Patuakhali", "Pirojpur", "Pabna",
+  "Rajbari", "Rajshahi", "Rangamati", "Rangpur",
+  "Satkhira", "Shariatpur", "Sherpur", "Sirajganj", "Sunamganj", "Sylhet",
+  "Tangail", "Thakurgaon"
 ];
 
 export default function OwnerDashboard() {
@@ -23,9 +31,11 @@ export default function OwnerDashboard() {
   const [carName, setCarName] = useState('');
   const [price, setPrice] = useState('');
   const [contact, setContact] = useState('');
+  
   const [district, setDistrict] = useState('Dhaka');
   const [area, setArea] = useState('');
   const [pickupPoint, setPickupPoint] = useState('');
+
   const [image, setImage] = useState(null);
   const [message, setMessage] = useState('');
   const [messageType, setMessageType] = useState('');
@@ -178,6 +188,8 @@ export default function OwnerDashboard() {
                   <label>Contact Number</label>
                   <div className="input-with-icon"><FontAwesomeIcon icon={faPhone} className="icon" /><input type="tel" placeholder="e.g. 017XXXXXXXX" value={contact} onChange={(e) => setContact(e.target.value)} required /></div>
                 </div>
+                
+                {/* ALPHABETIZED DISTRICT DROPDOWN */}
                 <div className="input-group">
                   <label>District</label>
                   <div className="input-with-icon">
