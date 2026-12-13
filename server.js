@@ -2,16 +2,17 @@ import express from 'express';
 import mongoose from 'mongoose';
 import cors from 'cors';
 import dotenv from 'dotenv';
-import multer from 'multer';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import axios from 'axios';
 import bcrypt from 'bcryptjs';
+import multer from 'multer';
+import { v2 as cloudinary } from 'cloudinary';
 
 dotenv.config();
 const app = express();
 
-// CORS Setup for Production and Local Development
+// CORS Setup
 const allowedOrigins = ['http://localhost:5173', process.env.FRONTEND_URL];
 app.use(cors({
   origin: function (origin, callback) {
@@ -28,18 +29,27 @@ app.use(express.json());
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, path.join(__dirname, 'uploads')),
-  filename: (req, file, cb) => cb(null, Date.now() + path.extname(file.originalname))
+// ==========================================
+// CLOUDINARY CONFIGURATION
+// ==========================================
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET
 });
+
+// Multer Setup (Temporary memory storage for Cloudinary)
+const storage = multer.memoryStorage();
 const upload = multer({ storage });
 
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log('MongoDB Connected Successfully!'))
   .catch((error) => console.error('MongoDB Connection Error:', error));
 
+// ==========================================
+// BREVO EMAIL HELPER
+// ==========================================
 async function sendEmail(to, subject, html) {
   const BREVO_API_KEY = process.env.BREVO_API_KEY;
   const SENDER_EMAIL = process.env.EMAIL_USER; 
@@ -85,11 +95,14 @@ function emailLayout(title, message, details = '') {
   `;
 }
 
+// ==========================================
+// SCHEMAS
+// ==========================================
 const UserSchema = new mongoose.Schema({
   name: { type: String, required: true },
   email: { type: String, required: true, unique: true, lowercase: true, trim: true },
   password: { type: String, required: true },
-  phone: { type: String, default: '' }, // NEW
+  phone: { type: String, default: '' },
   role: { type: String, enum: ['renter', 'owner'], default: 'renter' }
 });
 const User = mongoose.model('User', UserSchema);
@@ -119,6 +132,10 @@ const BookingSchema = new mongoose.Schema({
   status: { type: String, enum: ['Pending', 'Confirmed', 'Rejected'], default: 'Pending' }
 });
 const Booking = mongoose.model('Booking', BookingSchema);
+
+// ==========================================
+// ROUTES
+// ==========================================
 
 app.post('/api/signup', async (req, res) => {
   try {
@@ -150,7 +167,6 @@ app.post('/api/login', async (req, res) => {
   }
 });
 
-// NEW: Update Profile Route
 app.put('/api/profile', async (req, res) => {
   try {
     const { email, name, phone, newPassword } = req.body;
@@ -160,7 +176,6 @@ app.put('/api/profile', async (req, res) => {
     user.name = name;
     user.phone = phone;
 
-    // If user wants to change password
     if (newPassword && newPassword.trim() !== '') {
       const salt = await bcrypt.genSalt(10);
       user.password = await bcrypt.hash(newPassword, salt);
@@ -173,16 +188,32 @@ app.put('/api/profile', async (req, res) => {
   }
 });
 
+// UPLOAD TO CLOUDINARY
 app.post('/api/cars', upload.single('image'), async (req, res) => {
   try {
     const { ownerEmail, carName, price, contact, location } = req.body;
+    
+    // Upload image to Cloudinary
+    const result = await new Promise((resolve, reject) => {
+      const uploadStream = cloudinary.uploader.upload_stream(
+        { folder: 'driveon_cars' },
+        (error, result) => {
+          if (error) reject(error);
+          else resolve(result);
+        }
+      );
+      uploadStream.end(req.file.buffer);
+    });
+
     const newCar = new Car({
       ownerEmail, carName, price: Number(price), contact, location,
-      image: `/uploads/${req.file.filename}`
+      image: result.secure_url // Save the Cloudinary URL
     });
+    
     await newCar.save();
     res.status(201).json({ message: 'Car listed successfully!' });
   } catch (error) {
+    console.error("Error listing car:", error);
     res.status(500).json({ message: 'Server error' });
   }
 });
